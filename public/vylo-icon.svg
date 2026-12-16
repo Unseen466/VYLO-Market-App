@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <radialGradient id="vyloBgGlow" cx="68%" cy="70%" r="65%">
+      <stop offset="0%" stop-color="#0C291E" />
+      <stop offset="55%" stop-color="#050B09" />
+      <stop offset="100%" stop-color="#030404" />
+    </radialGradient>
+
+    <linearGradient id="vyloFrameStroke" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1DF7AC" />
+      <stop offset="50%" stop-color="#0FE89B" />
+      <stop offset="100%" stop-color="#1DF7AC" />
+    </linearGradient>
+
+    <linearGradient id="vyloRightMint" x1="25%" y1="15%" x2="75%" y2="88%">
+      <stop offset="0%" stop-color="#B6FDEA" />
+      <stop offset="52%" stop-color="#48EEC0" />
+      <stop offset="100%" stop-color="#0BB583" />
+    </linearGradient>
+
+    <linearGradient id="vyloRightBevel" x1="85%" y1="12%" x2="25%" y2="92%">
+      <stop offset="0%" stop-color="#1BD39D" />
+      <stop offset="48%" stop-color="#05704E" />
+      <stop offset="100%" stop-color="#069D70" />
+    </linearGradient>
+
+    <linearGradient id="vyloCreaseShadow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#023324" stop-opacity="0.6" />
+      <stop offset="100%" stop-color="#023324" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+
+  <!-- Squircle container with crisp mint outline -->
+  <rect
+    x="36"
+    y="36"
+    width="440"
+    height="440"
+    rx="98"
+    fill="url(#vyloBgGlow)"
+    stroke="url(#vyloFrameStroke)"
+    stroke-width="7.5"
+  />
+
+  <!-- Top bag handle arch -->
+  <path
+    d="M 183 173 A 73 73 0 0 1 329 173 L 307 173 A 51 51 0 0 0 205 173 Z"
+    fill="#FFFFFF"
+  />
+
+  <!-- Right folded mint ribbon (upper face) -->
+  <path
+    d="M 244 278 L 298 197 C 304 188 312 184 323 184 L 382 184 C 388 184 391 188 387 194 L 294 352 L 244 278 Z"
+    fill="url(#vyloRightMint)"
+  />
+
+  <!-- Right folded ribbon (darker emerald side bevel) -->
+  <path
+    d="M 389 191 C 392 195 391 202 387 210 L 323 347 C 316 361 304 368 287 368 L 278 368 L 288 344 L 382 190 C 385 187 387 188 389 191 Z"
+    fill="url(#vyloRightBevel)"
+  />
+
+  <!-- Subtle fold crease highlight/shadow -->
+  <path
+    d="M 288 345 L 383 190 L 368 214 L 294 345 Z"
+    fill="url(#vyloCreaseShadow)"
+  />
+
+  <!-- Left primary white ribbon sweeping into rounded base -->
+  <path
+    d="M 131 184 L 191 184 C 202 184 210 189 216 199 L 297 329 C 303 339 314 346 322 341 C 316 359 302 368 283 368 L 241 368 C 228 368 219 362 212 351 L 123 200 C 118 191 122 184 131 184 Z"
+    fill="#FFFFFF"
+  />
+</svg>
