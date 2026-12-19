@@ -790,3 +790,150 @@ h1,h2,h3,h4,.font-display { font-family: Inter, "Helvetica Neue", Arial, sans-se
 @media (prefers-reduced-motion: reduce) {
   .vylo-product-media img { transition: none !important; }
 }
+
+
+/* VYLO theme correction — explicit, readable light and dark palettes */
+html.light {
+  color-scheme: light !important;
+  --vylo-bg: #f7f7f5;
+  --vylo-surface: #ffffff;
+  --vylo-surface-raised: #f0f1ef;
+  --vylo-text: #202321;
+  --vylo-text-muted: #626a65;
+  --vylo-border: #e2e5e1;
+  --vylo-accent: #315b4d;
+  background: var(--vylo-bg) !important;
+  color: var(--vylo-text) !important;
+}
+html.dark {
+  color-scheme: dark !important;
+  --vylo-bg: #101216;
+  --vylo-surface: #181b20;
+  --vylo-surface-raised: #22262d;
+  --vylo-text: #f2f4f5;
+  --vylo-text-muted: #a6adb7;
+  --vylo-border: #303640;
+  --vylo-accent: #e35b62;
+  background: var(--vylo-bg) !important;
+  color: var(--vylo-text) !important;
+}
+html.light body, html.light #root, html.light .vylo-app-shell {
+  background: var(--vylo-bg) !important;
+  color: var(--vylo-text) !important;
+}
+html.dark body, html.dark #root, html.dark .vylo-app-shell {
+  background: var(--vylo-bg) !important;
+  color: var(--vylo-text) !important;
+}
+
+/* Header follows the selected theme — never a white strip in dark mode */
+html.light .vylo-site-header {
+  background: rgba(255,255,255,.96) !important;
+  color: #202321 !important;
+  border-bottom: 1px solid var(--vylo-border) !important;
+}
+html.dark .vylo-site-header {
+  background: rgba(16,18,22,.96) !important;
+  color: #f2f4f5 !important;
+  border-bottom: 1px solid #303640 !important;
+}
+html.light .vylo-brand, html.light .vylo-header-action,
+html.light .vylo-profile-button { color: #202321 !important; }
+html.dark .vylo-brand, html.dark .vylo-header-action,
+html.dark .vylo-profile-button { color: #f2f4f5 !important; }
+html.light .vylo-nav-link { color: #626a65 !important; }
+html.dark .vylo-nav-link { color: #a6adb7 !important; }
+html.light .vylo-nav-link-active, html.light .vylo-nav-link:hover { color: #202321 !important; }
+html.dark .vylo-nav-link-active, html.dark .vylo-nav-link:hover { color: #ffffff !important; }
+html.light .vylo-header-action:hover, html.light .vylo-profile-button:hover { background: #eef0ed !important; }
+html.dark .vylo-header-action:hover, html.dark .vylo-profile-button:hover { background: #262b33 !important; }
+
+/* Marketplace text and controls */
+html.light .vylo-product-card, html.light #trending-catalog h2,
+html.light .vylo-product-card h3 { color: #202321 !important; }
+html.dark .vylo-product-card, html.dark #trending-catalog h2,
+html.dark .vylo-product-card h3 { color: #f2f4f5 !important; }
+html.light .vylo-product-card .font-money { color: #202321 !important; }
+html.dark .vylo-product-card .font-money { color: #f2f4f5 !important; }
+html.dark .vylo-discovery-tools form > div {
+  background: #181b20 !important;
+  border-color: #343a44 !important;
+}
+html.dark .vylo-discovery-tools form input { color: #f2f4f5 !important; }
+html.dark .vylo-discovery-tools form input::placeholder { color: #9ba3ae !important; }
+html.dark .vylo-discovery-tools .no-scrollbar button {
+  background: #181b20 !important;
+  border-color: #343a44 !important;
+  color: #c2c8d0 !important;
+}
+html.dark .vylo-discovery-tools .no-scrollbar button:hover { background: #272d35 !important; color: #fff !important; }
+html.dark #trending-catalog [role="tab"] { color: #a6adb7 !important; }
+html.dark #trending-catalog [role="tab"][aria-selected="true"] { color: #fff !important; }
+html.dark .vylo-product-media { background: #22262d !important; }
+html.dark .vylo-product-media button[aria-label^="Save"],
+html.dark .vylo-product-media button[aria-label^="Remove"],
+html.dark .vylo-product-media button[aria-label^="Add"] {
+  background: rgba(24,27,32,.94) !important;
+  color: #f2f4f5 !important;
+}
+
+/* Neutralize hard-coded light surfaces throughout all screens in dark mode */
+html.dark .vylo-app-shell main [class*="bg-white"],
+html.dark .vylo-app-shell main [class*="bg-[#FFFFFF]"],
+html.dark .vylo-app-shell main [class*="bg-[#FBFAF7]"],
+html.dark .vylo-app-shell main [class*="bg-[#F7F8F6]"],
+html.dark .vylo-app-shell main [class*="bg-[#F5F5F7]"],
+html.dark .vylo-app-shell main [class*="bg-[#F0F1F4]"],
+html.dark .vylo-app-shell main [class*="bg-[#ECEEF2]"],
+html.dark .vylo-app-shell main [class*="bg-[#F1F0EA]"] {
+  background-color: var(--vylo-surface) !important;
+}
+html.dark .vylo-app-shell main [class*="text-[#111115]"],
+html.dark .vylo-app-shell main [class*="text-[#202A26]"],
+html.dark .vylo-app-shell main [class*="text-[#252621]"],
+html.dark .vylo-app-shell main [class*="text-[#292A25]"],
+html.dark .vylo-app-shell main [class*="text-[#30312B]"],
+html.dark .vylo-app-shell main [class*="text-[#35362F]"],
+html.dark .vylo-app-shell main [class*="text-[#3C3D37]"],
+html.dark .vylo-app-shell main [class*="text-[#52525B]"],
+html.dark .vylo-app-shell main [class*="text-[#55564F]"],
+html.dark .vylo-app-shell main [class*="text-[#62635C]"],
+html.dark .vylo-app-shell main [class*="text-[#69736D]"],
+html.dark .vylo-app-shell main [class*="text-[#77786F]"],
+html.dark .vylo-app-shell main [class*="text-[#85857C]"] {
+  color: var(--vylo-text) !important;
+}
+html.dark .vylo-app-shell main [class*="border-[#E"],
+html.dark .vylo-app-shell main [class*="border-[#e"] {
+  border-color: var(--vylo-border) !important;
+}
+
+/* Light mode is genuinely light even after the dark product visual refresh */
+html.light .vylo-app-shell main [class*="bg-[#181B20]"],
+html.light .vylo-app-shell main [class*="bg-[#191C22]"],
+html.light .vylo-app-shell main [class*="bg-[#22262D]"],
+html.light .vylo-app-shell main [class*="bg-[#101216]"] {
+  background-color: #ffffff !important;
+}
+html.light .vylo-app-shell main [class*="text-[#F2F3F4]"],
+html.light .vylo-app-shell main [class*="text-[#F5F5F5]"],
+html.light .vylo-app-shell main [class*="text-[#D7D9DD]"],
+html.light .vylo-app-shell main [class*="text-white"] {
+  color: #202321 !important;
+}
+html.light .vylo-app-shell main input,
+html.light .vylo-app-shell main select,
+html.light .vylo-app-shell main textarea {
+  background-color: #ffffff !important;
+  color: #202321 !important;
+  border-color: #dfe3df !important;
+}
+html.dark .vylo-app-shell main input,
+html.dark .vylo-app-shell main select,
+html.dark .vylo-app-shell main textarea {
+  background-color: #181b20 !important;
+  color: #f2f4f5 !important;
+  border-color: #343a44 !important;
+}
+html.dark .vylo-app-shell main input::placeholder,
+html.dark .vylo-app-shell main textarea::placeholder { color: #9ba3ae !important; }
