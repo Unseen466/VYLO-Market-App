@@ -138,6 +138,11 @@ export function InboxView({
 
   const activeProduct = activeThread ? productsMap.get(activeThread.productId) : undefined;
   const activeSeller = activeProduct ? sellersMap.get(activeProduct.sellerId) : undefined;
+  const activeParticipantAvatar =
+    activeThread?.participantAvatarUrl ||
+    (activeThread?.role === 'buying'
+      ? sellersMap.get(activeThread.participantId)?.logoUrl
+      : undefined);
 
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' });
@@ -354,11 +359,11 @@ export function InboxView({
             ) : (
               filteredThreads.map((thread) => {
                 const product = productsMap.get(thread.productId);
-                const thumb =
-                  product?.images?.[0]?.thumbnailUrl ||
-                  product?.images?.[0]?.url ||
-                  product?.image ||
-                  '';
+                const participantAvatar =
+                  thread.participantAvatarUrl ||
+                  (thread.role === 'buying'
+                    ? sellersMap.get(thread.participantId)?.logoUrl
+                    : undefined);
                 const lastMessage = thread.messages[thread.messages.length - 1];
                 const isSelected = activeThread?.id === thread.id;
                 const hasPending = threadHasPendingOffer(thread);
@@ -374,25 +379,25 @@ export function InboxView({
                         : 'bg-transparent hover:bg-[#F5F5F7] dark:hover:bg-[#1C1C23]'
                     }`}
                   >
-                    {/* 3:4 Listing Thumbnail */}
-                    <div className="relative w-12 shrink-0 aspect-[3/4] overflow-hidden rounded-xl bg-[#ECEEF2] dark:bg-[#25252E]">
-                      {thumb ? (
+                    {/* Participant profile avatar */}
+                    <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-full bg-[#ECEEF2] dark:bg-[#25252E]">
+                      {participantAvatar ? (
                         <img
-                          src={thumb}
-                          alt={product?.title ?? 'Listing thumbnail'}
+                          src={participantAvatar}
+                          alt={`${thread.participantName} profile`}
                           loading="lazy"
                           referrerPolicy="no-referrer"
                           className="h-full w-full object-cover"
                         />
                       ) : (
-                        <div className="flex h-full w-full items-center justify-center text-[10px] font-medium text-[#52525B] dark:text-[#A1A1AA]">
+                        <div className="flex h-full w-full items-center justify-center text-xs font-semibold text-[#52525B] dark:text-[#A1A1AA]">
                           {getInitials(thread.participantName)}
                         </div>
                       )}
                       {thread.unread && (
                         <span
                           aria-label="Unread conversation"
-                          className="absolute top-1 right-1 h-2.5 w-2.5 rounded-full bg-[#10B981] shadow-[0_0_0_2px_#FFFFFF] dark:shadow-[0_0_0_2px_#16161B]"
+                          className="absolute top-0.5 right-0.5 h-2.5 w-2.5 rounded-full bg-[#10B981] shadow-[0_0_0_2px_#FFFFFF] dark:shadow-[0_0_0_2px_#16161B]"
                         />
                       )}
                     </div>
@@ -493,11 +498,17 @@ export function InboxView({
                     <ArrowLeft className="h-4 w-4" aria-hidden="true" />
                   </button>
 
-                  <div
-                    aria-hidden="true"
-                    className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#ECEEF2] font-display text-xs font-bold text-[#111115] dark:bg-[#25252E] dark:text-[#F4F4F5]"
-                  >
-                    {getInitials(activeThread.participantName)}
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#ECEEF2] font-display text-xs font-bold text-[#111115] dark:bg-[#25252E] dark:text-[#F4F4F5]">
+                    {activeParticipantAvatar ? (
+                      <img
+                        src={activeParticipantAvatar}
+                        alt={`${activeThread.participantName} profile`}
+                        referrerPolicy="no-referrer"
+                        className="h-full w-full object-cover"
+                      />
+                    ) : (
+                      getInitials(activeThread.participantName)
+                    )}
                   </div>
 
                   <div className="min-w-0">
