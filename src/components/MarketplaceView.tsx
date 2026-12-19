@@ -906,7 +906,7 @@ export function MarketplaceView({
             )}
           </div>
         ) : (
-          <div className="vylo-masonry-feed">
+          <div className="vylo-product-grid">
             {displayedProducts.map((product) => (
               <ProductCard
                 key={product.id}
