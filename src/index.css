@@ -1013,3 +1013,22 @@ html.dark .vylo-profile-button.is-active .vylo-avatar {
 }
 html.light .vylo-profile-button.is-active:hover { background: #e3e5e2 !important; }
 html.dark .vylo-profile-button.is-active:hover { background: #2a2e36 !important; }
+
+
+/* One identical accent across light and dark themes */
+:root,
+html,
+html.light,
+html.dark {
+  --vylo-accent: #e35b62 !important;
+  --vylo-brand: #e35b62 !important;
+  --vylo-mint: #e35b62 !important;
+  accent-color: #e35b62 !important;
+}
+::selection {
+  background: #e35b62 !important;
+  color: #ffffff !important;
+}
+:focus-visible {
+  outline-color: #e35b62 !important;
+}
