@@ -570,3 +570,27 @@ h1, h2, h3, .font-display { font-family: "Inter", Arial, sans-serif; }
 @media (prefers-reduced-motion: reduce) {
   .vylo-product-media, .vylo-product-media img { transition: none !important; }
 }
+
+
+/* Shared surfaces across the rest of VYLO */
+.vylo-app-shell { background: #FBFAF7 !important; color: #252621 !important; }
+.vylo-app-shell > main { width: 100%; max-width: 1680px !important; }
+.vylo-app-shell > main [class*="shadow-"] { box-shadow: none !important; }
+.vylo-app-shell > main [class*="rounded-3xl"] { border-radius: 14px !important; }
+.vylo-app-shell > main [class*="rounded-2xl"] { border-radius: 11px !important; }
+.vylo-app-shell > main [class*="bg-[#F5F5F7]"],
+.vylo-app-shell > main [class*="bg-[#ECEEF2]"],
+.vylo-app-shell > main [class*="bg-[#F0F1F4]"] { background-color: #F1F0EA !important; }
+.vylo-app-shell > main [class*="bg-[#10B981]"] {
+  background-color: #315B4D !important;
+  color: #FFFFFF !important;
+}
+.vylo-app-shell > main [class*="text-[#059669]"],
+.vylo-app-shell > main [class*="text-[#34D399]"] { color: #315B4D !important; }
+.vylo-app-shell > main input,
+.vylo-app-shell > main select,
+.vylo-app-shell > main textarea {
+  border-radius: 9px;
+}
+.vylo-app-shell > main [class*="border-[#10B981]"] { border-color: #315B4D !important; }
+.vylo-app-shell > main [class*="focus-visible:outline-[#10B981]"] { outline-color: #315B4D !important; }
