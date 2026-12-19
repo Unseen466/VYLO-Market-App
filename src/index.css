@@ -1032,3 +1032,37 @@ html.dark {
 :focus-visible {
   outline-color: #e35b62 !important;
 }
+
+
+/* Accent parity: the same interactive states are red in both themes. */
+html.light .vylo-nav-link-active,
+html.dark .vylo-nav-link-active {
+  color: #e35b62 !important;
+}
+html.light .vylo-nav-link-active::after,
+html.dark .vylo-nav-link-active::after {
+  background: #e35b62 !important;
+}
+html.light .vylo-discovery-tools .no-scrollbar > button[aria-pressed="true"],
+html.dark .vylo-discovery-tools .no-scrollbar > button[aria-pressed="true"] {
+  background: #e35b62 !important;
+  color: #ffffff !important;
+  border-color: #e35b62 !important;
+}
+html.light #trending-catalog [role="tab"][aria-selected="true"],
+html.dark #trending-catalog [role="tab"][aria-selected="true"] {
+  color: #e35b62 !important;
+}
+html.light #trending-catalog [role="tab"][aria-selected="true"]::after,
+html.dark #trending-catalog [role="tab"][aria-selected="true"]::after {
+  background: #e35b62 !important;
+}
+html.light .vylo-profile-button.is-active,
+html.dark .vylo-profile-button.is-active {
+  box-shadow: inset 0 -2px 0 #e35b62 !important;
+}
+html.light .vylo-profile-button.is-active .vylo-avatar,
+html.dark .vylo-profile-button.is-active .vylo-avatar {
+  background: #e35b62 !important;
+  color: #ffffff !important;
+}
