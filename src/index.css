@@ -471,7 +471,7 @@ h1, h2, h3, .font-display { font-family: "Inter", Arial, sans-serif; }
 .vylo-product-media {
   height: auto !important;
   min-height: 0;
-  aspect-ratio: auto !important;
+  aspect-ratio: 3 / 4 !important;
   overflow: hidden;
   border: 0 !important;
   border-radius: 11px !important;
@@ -482,9 +482,9 @@ h1, h2, h3, .font-display { font-family: "Inter", Arial, sans-serif; }
 .vylo-product-media img {
   display: block;
   width: 100%;
-  height: auto !important;
+  height: 100% !important;
   max-height: none;
-  aspect-ratio: auto;
+  aspect-ratio: 3 / 4;
   object-fit: cover;
   filter: none !important;
   transform: none;
