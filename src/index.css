@@ -232,127 +232,75 @@
 }
 
 
-/* VYLO premium visual system — shared across the marketplace experience */
+/* VYLO — quiet, editorial marketplace design system */
 :root {
-  color-scheme: dark;
-  --vylo-bg: #030909;
-  --vylo-surface: #091311;
-  --vylo-surface-raised: #0d1916;
-  --vylo-edge: rgba(56, 255, 206, 0.12);
-  --vylo-edge-strong: rgba(56, 255, 206, 0.22);
-  --vylo-mint: #38ffce;
-  --vylo-emerald: #1ebd86;
-  --vylo-brand: #0f5a43;
-  --vylo-ink: #f4f6f4;
-  --vylo-muted: #9aa9a2;
+  color-scheme: light;
+  --vylo-bg: #F7F8F6;
+  --vylo-paper: #FFFFFF;
+  --vylo-ink: #202A26;
+  --vylo-muted: #69736D;
+  --vylo-line: #E5E9E5;
+  --vylo-brand: #075B45;
+  --vylo-mint: #38BFA0;
 }
 
-html, body, #root {
-  min-height: 100%;
-}
-
+html, body, #root { min-height: 100%; }
 html {
   background: var(--vylo-bg);
   color: var(--vylo-ink);
+  color-scheme: light;
+  font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
 }
-
 body {
-  background:
-    radial-gradient(ellipse at 50% -18%, rgba(20, 92, 69, 0.18), transparent 44%),
-    var(--vylo-bg);
+  background: var(--vylo-bg);
+  color: var(--vylo-ink);
 }
-
-::selection {
-  color: #03100c;
-  background: var(--vylo-mint);
-}
-
-:focus-visible {
-  outline-color: var(--vylo-mint);
-}
+::selection { color: #fff; background: var(--vylo-brand); }
+:focus-visible { outline-color: var(--vylo-brand); }
 
 header.sticky {
-  background: rgba(3, 9, 9, 0.88) !important;
-  border-bottom: 1px solid rgba(56, 255, 206, 0.08);
-  -webkit-backdrop-filter: blur(22px);
-  backdrop-filter: blur(22px);
+  background: rgba(247, 248, 246, .94) !important;
+  border-bottom: 1px solid var(--vylo-line);
+  box-shadow: 0 1px 0 rgba(32,42,38,.025);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
 }
-
-header.sticky img {
-  border-radius: 10px;
-  box-shadow: 0 0 24px rgba(30, 189, 134, 0.12);
-}
+header.sticky img { border-radius: 8px; box-shadow: none; }
 
 .vylo-hero {
   position: relative;
   isolation: isolate;
   min-height: 320px;
-  padding: clamp(1.5rem, 4vw, 3.5rem);
-  border: 1px solid var(--vylo-edge);
-  border-radius: 28px;
-  background:
-    radial-gradient(ellipse at 82% 15%, rgba(30, 189, 134, 0.15), transparent 38%),
-    linear-gradient(125deg, rgba(13, 25, 22, 0.98), rgba(5, 15, 12, 0.92) 58%, rgba(7, 28, 21, 0.96));
-  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.22), inset 0 1px rgba(255,255,255,0.025);
+  padding: clamp(2rem, 4vw, 4rem);
+  border: 1px solid #E2E9E3;
+  border-radius: 8px;
+  background: #EEF2ED;
+  box-shadow: none;
 }
+.vylo-hero::after { content: none; }
 
-.vylo-hero::after {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  width: 260px;
-  height: 260px;
-  right: 4%;
-  top: 50%;
-  transform: translateY(-50%);
-  border: 1px solid rgba(56, 255, 206, 0.09);
-  border-radius: 50%;
-  box-shadow: 0 0 0 28px rgba(56, 255, 206, 0.018), 0 0 0 58px rgba(56, 255, 206, 0.012);
-  pointer-events: none;
-}
-
-.vylo-product-card {
-  min-width: 0;
-}
-
+.vylo-product-card { min-width: 0; }
 .vylo-product-media {
-  border: 1px solid rgba(255,255,255,0.045);
-  border-radius: 18px;
-  background: #0b1512;
-  box-shadow: 0 8px 28px rgba(0,0,0,0.16);
-  transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+  border: 0;
+  border-radius: 5px;
+  background: #ECEFEB;
+  box-shadow: none;
+  transition: transform 220ms ease, filter 220ms ease;
 }
-
 .vylo-product-card:hover .vylo-product-media {
-  border-color: var(--vylo-edge-strong);
-  box-shadow: 0 14px 36px rgba(0,0,0,0.28), 0 0 24px rgba(30,189,134,0.055);
+  border-color: transparent;
+  box-shadow: none;
   transform: translateY(-2px);
 }
+.vylo-product-media img { transition: transform 400ms cubic-bezier(.2,.7,.2,1); }
 
-input, select, textarea {
-  accent-color: var(--vylo-emerald);
-}
+input, select, textarea { accent-color: var(--vylo-brand); }
+button { -webkit-tap-highlight-color: transparent; }
 
 @media (max-width: 767px) {
-  .vylo-hero {
-    min-height: 0;
-    border-radius: 22px;
-    padding: 1.35rem;
-  }
-  .vylo-hero::after {
-    width: 150px;
-    height: 150px;
-    right: -36px;
-    top: 16px;
-    transform: none;
-    opacity: 0.55;
-  }
+  .vylo-hero { min-height: 0; border-radius: 6px; padding: 1.35rem; }
 }
-
 @media (prefers-reduced-motion: reduce) {
   .vylo-product-media,
-  .vylo-product-card:hover .vylo-product-media {
-    transition: none;
-    transform: none;
-  }
+  .vylo-product-card:hover .vylo-product-media { transition: none; transform: none; }
 }
