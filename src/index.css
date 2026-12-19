@@ -594,3 +594,199 @@ h1, h2, h3, .font-display { font-family: "Inter", Arial, sans-serif; }
 }
 .vylo-app-shell > main [class*="border-[#10B981]"] { border-color: #315B4D !important; }
 .vylo-app-shell > main [class*="focus-visible:outline-[#10B981]"] { outline-color: #315B4D !important; }
+
+
+/* VYLO — precision / modern product-led visual direction */
+:root {
+  color-scheme: dark;
+  --vylo-bg: #111317;
+  --vylo-paper: #191c22;
+  --vylo-ink: #f2f3f4;
+  --vylo-muted: #969ba4;
+  --vylo-line: #2a2e36;
+  --vylo-brand: #d34b55;
+  --vylo-accent: #e35b62;
+}
+html, html.light, body, #root {
+  min-height: 100%;
+  background: #111317 !important;
+  color: #f2f3f4 !important;
+  color-scheme: dark !important;
+  font-family: Inter, "Helvetica Neue", Arial, sans-serif !important;
+}
+body { background: #111317 !important; }
+h1,h2,h3,h4,.font-display { font-family: Inter, "Helvetica Neue", Arial, sans-serif !important; }
+::selection { background: rgba(211,75,85,.35); color: #fff; }
+:focus-visible { outline-color: #e35b62 !important; }
+
+.vylo-site-header {
+  background: rgba(17,19,23,.94) !important;
+  border-bottom: 1px solid #282c33 !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+}
+.vylo-header-inner { max-width: 1780px !important; height: 68px !important; padding-inline: clamp(18px,3vw,52px) !important; }
+.vylo-brand { color: #f5f5f5 !important; gap: 11px !important; }
+.vylo-brand img { width: 29px !important; height: 29px !important; border-radius: 5px !important; filter: grayscale(1) brightness(1.8); }
+.vylo-brand span { font-size: 19px !important; font-weight: 650 !important; letter-spacing: .16em !important; }
+.vylo-nav-link {
+  height: 68px !important; padding-inline: 15px !important; gap: 7px !important;
+  color: #9297a0 !important; border: 0 !important; border-radius: 0 !important;
+  background: transparent !important; box-shadow: none !important; font-size: 12px !important;
+  letter-spacing: .01em;
+}
+.vylo-nav-link svg { display: none !important; }
+.vylo-nav-link:hover { color: #fff !important; background: transparent !important; }
+.vylo-nav-link-active { color: #fff !important; font-weight: 600 !important; }
+.vylo-nav-link-active::after {
+  content: ""; position: absolute; left: 15px; right: 15px; bottom: 0;
+  height: 2px; background: #d34b55;
+}
+.vylo-header-action,.vylo-profile-button {
+  color: #d7d9dd !important; border: 0 !important; border-radius: 4px !important;
+  background: transparent !important;
+}
+.vylo-header-action:hover,.vylo-profile-button:hover { background: #242830 !important; }
+.vylo-avatar { background: #292d35 !important; color: #f3f3f3 !important; border-radius: 50% !important; }
+
+.vylo-marketplace {
+  max-width: 1780px !important;
+  padding: 30px clamp(18px,3vw,52px) 70px !important;
+  color: #f2f3f4 !important;
+}
+.vylo-discovery-tools { margin: 0 auto 34px !important; }
+.vylo-discovery-tools form { max-width: 760px !important; margin-bottom: 22px !important; }
+.vylo-discovery-tools form > div {
+  min-height: 52px !important; padding: 4px 6px 4px 17px !important;
+  background: #1a1d23 !important; border: 1px solid #30343d !important;
+  border-radius: 4px !important; box-shadow: none !important;
+}
+.vylo-discovery-tools form > div:focus-within {
+  border-color: #737984 !important; box-shadow: 0 0 0 2px rgba(255,255,255,.04) !important;
+}
+.vylo-discovery-tools form input { color: #f3f4f5 !important; font-size: 13px !important; }
+.vylo-discovery-tools form input::placeholder { color: #858b95 !important; }
+.vylo-discovery-tools form button[type="submit"] {
+  width: 39px !important; height: 39px !important; border-radius: 3px !important;
+  background: #d34b55 !important; color: white !important;
+}
+.vylo-discovery-tools .no-scrollbar { justify-content: center; gap: 25px !important; padding: 0 0 12px !important; }
+.vylo-discovery-tools .no-scrollbar button {
+  min-height: 31px !important; padding: 4px 0 !important;
+  border: 0 !important; border-bottom: 1px solid transparent !important;
+  border-radius: 0 !important; background: transparent !important;
+  color: #969ba4 !important; box-shadow: none !important;
+  font-size: 12px !important; font-weight: 500 !important;
+}
+.vylo-discovery-tools .no-scrollbar button:hover { color: #fff !important; }
+.vylo-discovery-tools .no-scrollbar button[aria-pressed="true"] {
+  color: #fff !important; border-bottom-color: #d34b55 !important;
+  background: transparent !important; font-weight: 600 !important;
+}
+.vylo-hero { display: none !important; }
+
+#trending-catalog { scroll-margin-top: 90px; }
+#trending-catalog > div:first-child {
+  align-items: center; border-bottom: 1px solid #2a2e36 !important;
+  padding-bottom: 17px !important; margin-bottom: 20px !important;
+}
+#trending-catalog h2 {
+  color: #f1f2f3 !important; font-size: clamp(21px,2vw,27px) !important;
+  font-weight: 550 !important; letter-spacing: -.045em !important;
+}
+#trending-catalog [role="tablist"] {
+  gap: 20px !important; padding: 0 !important; border-radius: 0 !important;
+  background: transparent !important;
+}
+#trending-catalog [role="tab"] {
+  min-height: 34px !important; padding: 0 1px !important;
+  color: #8f949d !important; background: transparent !important;
+  border-radius: 0 !important; font-size: 12px !important;
+}
+#trending-catalog [role="tab"][aria-selected="true"] { color: #fff !important; font-weight: 600 !important; }
+#trending-catalog [role="tab"][aria-selected="true"]::after { bottom: -18px !important; height: 2px !important; background: #d34b55 !important; }
+
+#trending-catalog .vylo-masonry-feed { column-gap: 17px !important; }
+.vylo-masonry-feed > article { margin-bottom: 24px !important; }
+.vylo-product-card { color: #f0f1f2 !important; }
+.vylo-product-media {
+  border-radius: 4px !important; background: #20242b !important;
+  box-shadow: none !important; border: 0 !important; overflow: hidden !important;
+}
+.vylo-product-media img { filter: none !important; transition: transform 500ms cubic-bezier(.2,.7,.2,1) !important; }
+.vylo-product-card:hover .vylo-product-media img { transform: scale(1.025) !important; }
+.vylo-product-card h3 {
+  padding-top: 3px !important; color: #e9eaec !important;
+  font-size: 13px !important; line-height: 1.45 !important; font-weight: 500 !important;
+}
+.vylo-product-card h3:hover { color: #fff !important; }
+.vylo-product-card .font-money { color: #f3f3f4 !important; }
+.vylo-product-card [class*="text-[#52525B]"],
+.vylo-product-card [class*="text-[#71717A]"] { color: #9298a1 !important; }
+.vylo-product-media button[aria-label^="Save"],
+.vylo-product-media button[aria-label^="Remove"] {
+  width: 33px !important; height: 33px !important; top: 10px !important; right: 10px !important;
+  border-radius: 3px !important; background: rgba(16,18,22,.82) !important;
+  color: #f5f5f5 !important; box-shadow: none !important; opacity: 0;
+}
+.vylo-product-card:hover .vylo-product-media button { opacity: 1; }
+.vylo-product-media button[aria-label^="Add"] {
+  width: 34px !important; height: 34px !important; right: 10px !important; bottom: 10px !important;
+  border-radius: 3px !important; background: rgba(16,18,22,.86) !important;
+  color: #fff !important; box-shadow: none !important;
+}
+.vylo-marketplace .rounded-3xl,.vylo-marketplace .rounded-2xl { box-shadow: none !important; }
+
+.vylo-app-shell { background: #111317 !important; color: #f2f3f4 !important; }
+.vylo-app-shell > main { max-width: 1680px !important; }
+.vylo-app-shell > main [class*="shadow-"] { box-shadow: none !important; }
+.vylo-app-shell > main [class*="rounded-3xl"] { border-radius: 6px !important; }
+.vylo-app-shell > main [class*="rounded-2xl"] { border-radius: 4px !important; }
+.vylo-app-shell > main [class*="bg-white"],
+.vylo-app-shell > main [class*="bg-[#F5F5F7]"],
+.vylo-app-shell > main [class*="bg-[#ECEEF2]"],
+.vylo-app-shell > main [class*="bg-[#F0F1F4]"] { background-color: #1a1d23 !important; }
+.vylo-app-shell > main [class*="text-[#111115]"],
+.vylo-app-shell > main [class*="text-[#202A26]"],
+.vylo-app-shell > main [class*="text-[#252621]"] { color: #f0f1f2 !important; }
+.vylo-app-shell > main [class*="text-[#52525B]"],
+.vylo-app-shell > main [class*="text-[#71717A]"] { color: #9aa0a9 !important; }
+.vylo-app-shell > main [class*="bg-[#10B981]"] {
+  background-color: #d34b55 !important; color: #fff !important;
+}
+.vylo-app-shell > main [class*="text-[#059669]"],
+.vylo-app-shell > main [class*="text-[#34D399]"] { color: #e36a72 !important; }
+.vylo-app-shell > main [class*="border-[#10B981]"] { border-color: #d34b55 !important; }
+.vylo-app-shell > main input,
+.vylo-app-shell > main select,
+.vylo-app-shell > main textarea {
+  color: #f2f3f4 !important; background-color: #1a1d23 !important;
+  border-color: #343943 !important; border-radius: 4px !important;
+}
+.vylo-app-shell > main input::placeholder,
+.vylo-app-shell > main textarea::placeholder { color: #838a94 !important; }
+
+@media (min-width: 640px) {
+  #trending-catalog .vylo-masonry-feed { column-count: 3 !important; }
+}
+@media (min-width: 900px) {
+  #trending-catalog .vylo-masonry-feed { column-count: 4 !important; }
+}
+@media (min-width: 1280px) {
+  #trending-catalog .vylo-masonry-feed { column-count: 5 !important; }
+}
+@media (max-width: 767px) {
+  .vylo-header-inner { height: 58px !important; padding-inline: 14px !important; }
+  .vylo-marketplace { padding: 18px 13px 42px !important; }
+  .vylo-discovery-tools .no-scrollbar { justify-content: flex-start !important; gap: 19px !important; overflow-x: auto; }
+  .vylo-discovery-tools .no-scrollbar button { flex: 0 0 auto; }
+  #trending-catalog .vylo-masonry-feed { column-count: 2 !important; column-gap: 10px !important; }
+  .vylo-masonry-feed > article { margin-bottom: 17px !important; }
+  .vylo-product-media { border-radius: 3px !important; }
+  .vylo-product-media button[aria-label^="Save"],
+  .vylo-product-media button[aria-label^="Remove"] { opacity: 1 !important; width: 30px !important; height: 30px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vylo-product-media img { transition: none !important; }
+}
