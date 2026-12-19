@@ -1447,7 +1447,7 @@ export default function App() {
   const sellerMap = new Map(sellers.map((s) => [s.id, s]));
 
   return (
-    <div className="min-h-screen flex flex-col overflow-x-clip bg-[#F5F5F7] text-[#111115] transition-colors duration-200 dark:bg-[#0B0B0D] dark:text-[#F4F4F5]">
+    <div className="vylo-app-shell min-h-screen flex flex-col overflow-x-clip">
       <Header
         activeTab={activeTab}
         onSelectTab={handleSelectTab}
@@ -1457,7 +1457,7 @@ export default function App() {
         onOpenBag={() => setIsBagOpen(true)}
       />
 
-      <main className="mx-auto w-full min-w-0 max-w-[1360px] flex-1 px-3 pb-24 pt-2 sm:px-6 md:pb-20 md:pt-4">
+      <main className="mx-auto w-full min-w-0 max-w-[1680px] flex-1 px-4 pb-24 pt-3 sm:px-6 lg:px-8 md:pb-20">
         <div key={isOnboardingOpen ? 'onboarding' : activeTab} className="animate-vylo-view">
           {isOnboardingOpen ? (
             <OnboardingFlow
