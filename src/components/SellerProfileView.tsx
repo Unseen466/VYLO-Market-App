@@ -522,7 +522,7 @@ export function SellerProfileView({
                       onClick={() => onUpdateOnboarding({ intent: opt.id })}
                       className={`min-h-[36px] flex-1 rounded-lg px-2.5 text-xs font-medium cursor-pointer transition-colors ${
                         onboarding.intent === opt.id
-                          ? 'bg-[#111115] font-semibold text-white dark:bg-[#F4F4F5] dark:text-[#0B0B0D]'
+                          ? 'bg-[#315B4D] font-semibold text-white dark:bg-[#315B4D] dark:text-white'
                           : 'text-[#52525B] dark:text-[#A1A1AA]'
                       }`}
                     >
@@ -553,7 +553,7 @@ export function SellerProfileView({
                       }}
                       className={`rounded-full px-3 py-1 text-[11px] font-medium cursor-pointer transition-colors ${
                         selected
-                          ? 'bg-[#10B981] font-semibold text-[#042F2E]'
+                          ? 'bg-[#315B4D] font-semibold text-white'
                           : 'bg-[#F0F1F4] text-[#3F3F46] hover:bg-[#E4E6EC] dark:bg-[#1E1E25] dark:text-[#D4D4D8]'
                       }`}
                     >
