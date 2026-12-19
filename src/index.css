@@ -414,7 +414,7 @@ h1, h2, h3, .font-display { font-family: "Inter", Arial, sans-serif; }
   background: #F0F1EB !important;
   color: #252621 !important;
 }
-.vylo-discovery-tools .no-scrollbar button:first-child {
+.vylo-discovery-tools .no-scrollbar button[aria-pressed="true"] {
   background: #315B4D !important;
   border-color: #315B4D !important;
   color: #fff !important;
@@ -478,7 +478,7 @@ h1, h2, h3, .font-display { font-family: "Inter", Arial, sans-serif; }
   background: #EFEEE8 !important;
   box-shadow: none !important;
 }
-.vylo-product-media:has(> div) { min-height: 245px; }
+.vylo-product-media:not(:has(> img)) { min-height: 245px; }
 .vylo-product-media img {
   display: block;
   width: 100%;
