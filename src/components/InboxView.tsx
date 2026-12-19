@@ -221,12 +221,12 @@ export function InboxView({
 
   return (
     <section className="min-w-0 pt-1 sm:pt-3">
-      <div className="grid grid-cols-1 gap-4 md:h-[calc(100dvh-132px)] md:min-h-[440px] md:max-h-[860px] md:grid-cols-12">
+      <div className="grid grid-cols-1 gap-4 md:sticky md:top-24 md:h-[calc(100dvh-7rem)] md:min-h-[440px] md:max-h-none md:grid-cols-12">
         {/* Left Pane: Facebook Marketplace Messenger-style Thread List & Filters */}
         <aside
           className={`${
             mobileShowChat ? 'hidden md:flex' : 'flex max-h-[calc(100dvh-144px)] md:max-h-none'
-          } min-w-0 flex-col overflow-hidden rounded-3xl bg-white shadow-[0_1px_2px_rgba(17,17,21,0.04)] dark:bg-[#16161B] dark:shadow-none md:col-span-5 lg:col-span-4`}
+          } min-h-0 min-w-0 flex-col overflow-hidden rounded-3xl bg-white shadow-[0_1px_2px_rgba(17,17,21,0.04)] dark:bg-[#16161B] dark:shadow-none md:col-span-5 lg:col-span-4`}
         >
           <div className="min-w-0 space-y-3.5 p-3.5 pb-3 sm:p-5 sm:pb-3.5">
             <div className="flex items-center justify-between gap-3">
@@ -332,7 +332,7 @@ export function InboxView({
           </div>
 
           {/* Thread Rows */}
-          <div className="flex-1 space-y-1 overflow-y-auto px-2.5 pb-3">
+          <div className="min-h-0 flex-1 space-y-1 overflow-y-auto overscroll-contain px-2.5 pb-3">
             {filteredThreads.length === 0 ? (
               <div className="flex flex-col items-center justify-center rounded-2xl bg-[#F5F5F7] px-5 py-12 text-center dark:bg-[#1C1C23]">
                 <MessageSquare className="h-7 w-7 text-[#71717A]" aria-hidden="true" />
@@ -470,7 +470,7 @@ export function InboxView({
         <div
           className={`${
             mobileShowChat ? 'flex h-[calc(100dvh-144px)] min-h-[420px] md:h-auto' : 'hidden md:flex'
-          } min-w-0 flex-col overflow-hidden rounded-3xl bg-white shadow-[0_1px_2px_rgba(17,17,21,0.04)] dark:bg-[#16161B] dark:shadow-none md:col-span-7 lg:col-span-8`}
+          } min-h-0 min-w-0 flex-col overflow-hidden rounded-3xl bg-white shadow-[0_1px_2px_rgba(17,17,21,0.04)] dark:bg-[#16161B] dark:shadow-none md:col-span-7 lg:col-span-8`}
         >
           {!activeThread ? (
             <div className="flex flex-1 flex-col items-center justify-center p-8 text-center">
@@ -654,7 +654,7 @@ export function InboxView({
               )}
 
               {/* Messages Stream */}
-              <div className="flex-1 space-y-3 overflow-y-auto px-4 py-5 sm:px-6">
+              <div className="min-h-0 flex-1 space-y-3 overflow-y-auto overscroll-contain px-4 py-5 sm:px-6">
                 {activeThread.messages.map((msg) => {
                   const isMe = msg.sender === 'me';
                   const offer = msg.offer;
