@@ -916,3 +916,59 @@ html.dark .vylo-app-shell main button[class*="bg-[#F"] { background:#22262d !imp
 @media (max-width:767px) {
   .vylo-discovery-tools .no-scrollbar { justify-content:flex-start !important; gap:8px !important; }
 }
+
+
+/* Product discovery: strict aligned grid, never masonry columns. */
+.vylo-product-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 22px 14px;
+  width: 100%;
+}
+.vylo-product-grid > .vylo-product-card {
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  margin: 0 !important;
+  break-inside: auto !important;
+}
+.vylo-product-grid .vylo-product-media {
+  width: 100%;
+  aspect-ratio: 3 / 4 !important;
+  height: auto !important;
+  flex: none;
+}
+.vylo-product-grid .vylo-product-media > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover !important;
+}
+.vylo-product-grid .vylo-product-card > div:last-child {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+}
+.vylo-product-grid .vylo-product-card h3 {
+  min-height: 2.8em;
+}
+.vylo-product-grid .vylo-product-card h3 + div {
+  min-height: 1.5em;
+}
+@media (min-width: 640px) {
+  .vylo-product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px 18px; }
+}
+@media (min-width: 900px) {
+  .vylo-product-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px 20px; }
+}
+@media (min-width: 1280px) {
+  .vylo-product-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 30px 22px; }
+}
+@media (min-width: 1600px) {
+  .vylo-product-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}
+@media (max-width: 767px) {
+  .vylo-product-grid { gap: 18px 10px; }
+  .vylo-product-grid .vylo-product-card h3 { min-height: 2.8em; }
+}
