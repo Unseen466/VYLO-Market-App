@@ -8,10 +8,8 @@ import {
   ListChecks,
   LogOut,
   MapPin,
-  Moon,
   RotateCcw,
   Save,
-  Sun,
   User as UserIcon,
 } from 'lucide-react';
 import { ROOT_CATEGORIES, type CurrencyCode } from '../features/categories';
@@ -36,7 +34,6 @@ import type {
   Seller,
   SellerSettings,
   SellerType,
-  ThemeMode,
   UserProfile,
 } from '../types';
 
