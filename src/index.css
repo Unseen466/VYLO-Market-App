@@ -972,3 +972,25 @@ html.dark .vylo-app-shell main button[class*="bg-[#F"] { background:#22262d !imp
   .vylo-product-grid { gap: 18px 10px; }
   .vylo-product-grid .vylo-product-card h3 { min-height: 2.8em; }
 }
+
+
+/* Final polish: one shared brand accent, quieter search chips, consistent profile selection */
+html.light, html.dark {
+  --vylo-accent: #315b4d !important;
+}
+html.light .vylo-discovery-tools .no-scrollbar > button,
+html.dark .vylo-discovery-tools .no-scrollbar > button {
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+}
+html.light .vylo-discovery-tools .no-scrollbar > button[aria-pressed="true"],
+html.dark .vylo-discovery-tools .no-scrollbar > button[aria-pressed="true"] {
+  background: #315b4d !important;
+  border: 0 !important;
+  color: #fff !important;
+}
+html.light .vylo-discovery-tools .no-scrollbar > button:last-child,
+html.dark .vylo-discovery-tools .no-scrollbar > button:last-child {
+  border: 0 !important;
+}
