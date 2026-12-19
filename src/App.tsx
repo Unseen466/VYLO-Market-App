@@ -219,7 +219,7 @@ export default function App() {
   const [sellers, setSellers] = useState<Seller[]>(() =>
     loadStored(STORAGE_KEYS.sellers, INITIAL_SELLERS)
   );
-  const [theme, setTheme] = useState<ThemeMode>('dark');
+  const [theme] = useState<ThemeMode>('dark');
   const [sellerSettings, setSellerSettings] = useState<SellerSettings>(() => ({
     ...DEFAULT_SELLER_SETTINGS,
     ...loadStored<Partial<SellerSettings>>(STORAGE_KEYS.settings, {}),
