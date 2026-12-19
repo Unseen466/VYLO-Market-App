@@ -315,9 +315,9 @@ export function MarketplaceView({
   const sectionTitle = activeCategoryNode ? activeCategoryNode.label : 'For you';
 
   return (
-    <div className="space-y-4 md:space-y-9">
+    <div className="vylo-marketplace space-y-4 md:space-y-7">
       {/* Native Mobile Search & Swipeable Category Strip (replaces website hero on mobile) */}
-      <div className="min-w-0 space-y-3 pt-1 md:hidden">
+      <div className="vylo-discovery-tools min-w-0 space-y-3 pt-1">
         <form onSubmit={handleSearchSubmit}>
           <label htmlFor="vylo-mobile-search" className="sr-only">
             Search VYLO pins, makers, or cities
@@ -394,7 +394,7 @@ export function MarketplaceView({
       </div>
 
       {/* Desktop Architectural Split Hero */}
-      <section className="vylo-hero hidden items-center gap-6 pt-2 md:grid md:grid-cols-12 lg:gap-10">
+      <section className="vylo-hero hidden" aria-hidden="true">
         <div className="min-w-0 space-y-5 md:col-span-6">
           <h1
             className="font-display font-bold tracking-[-0.03em] text-[#111115] dark:text-[#F4F4F5]"
@@ -486,7 +486,7 @@ export function MarketplaceView({
         )}
 
       {/* Desktop Quick Category Icon Discovery Bar */}
-      <section aria-label="Quick categories" className="hidden py-3 md:block">
+      <section aria-label="Quick categories" className="hidden">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex flex-wrap items-center gap-5 lg:gap-7">
             {QUICK_CATEGORIES.map(({ id, label, Icon }) => {
@@ -904,13 +904,14 @@ export function MarketplaceView({
             )}
           </div>
         ) : (
-          <div className="grid grid-cols-2 gap-x-3 gap-y-5 sm:grid-cols-3 sm:gap-x-4 sm:gap-y-6 lg:grid-cols-4 xl:grid-cols-5">
+          <div className="vylo-masonry-feed">
             {displayedProducts.map((product) => (
               <ProductCard
                 key={product.id}
                 product={product}
                 seller={sellerMap.get(product.sellerId)}
                 isSaved={savedIds.includes(product.id)}
+                masonry
                 onToggleSave={onToggleSave}
                 onInspect={onInspectProduct}
                 onQuickAdd={onQuickAdd}
