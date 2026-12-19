@@ -1541,8 +1541,6 @@ export default function App() {
 
               {activeTab === 'profile' && activeSeller && (
                 <SellerProfileView
-                  theme={theme}
-                  onChangeTheme={setTheme}
                   sellers={sellers}
                   activeSeller={activeSeller}
                   products={products}
