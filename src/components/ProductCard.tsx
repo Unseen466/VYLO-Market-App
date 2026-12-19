@@ -63,7 +63,7 @@ export function ProductCard({
 
   return (
     <article
-      className={`vylo-product-card group flex flex-col ${
+      className={`vylo-product-card group flex h-full flex-col ${
         masonry ? 'mb-4 break-inside-avoid sm:mb-5' : ''
       }`}
     >
