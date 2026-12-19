@@ -88,7 +88,7 @@ export function Header({
           className="btn-tactile inline-flex min-h-[44px] items-center gap-2.5 font-display text-lg font-bold tracking-tight text-[#111115] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#10B981] dark:text-[#F4F4F5]"
         >
           <img
-            src="/assets/aistudio/Sleek_Teal_Ribbon_Shopping_Bag_Logo_fbe3fffc.png"
+            src="/vylo-icon.svg"
             alt=""
             className="h-7 w-7 rounded-xl object-cover shrink-0 md:h-8 md:w-8"
           />
