@@ -394,7 +394,7 @@ export function MarketplaceView({
       </div>
 
       {/* Desktop Architectural Split Hero */}
-      <section className="hidden items-center gap-6 pt-2 md:grid md:grid-cols-12 lg:gap-10">
+      <section className="vylo-hero hidden items-center gap-6 pt-2 md:grid md:grid-cols-12 lg:gap-10">
         <div className="min-w-0 space-y-5 md:col-span-6">
           <h1
             className="font-display font-bold tracking-[-0.03em] text-[#111115] dark:text-[#F4F4F5]"
