@@ -1066,3 +1066,84 @@ html.dark .vylo-profile-button.is-active .vylo-avatar {
   background: #e35b62 !important;
   color: #ffffff !important;
 }
+
+
+/* VYLO single-theme restoration: deep graphite with the original teal-green accent. */
+:root, html, html.dark {
+  color-scheme: dark !important;
+  --vylo-bg: #101216 !important;
+  --vylo-paper: #181b20 !important;
+  --vylo-surface: #181b20 !important;
+  --vylo-raised: #22262d !important;
+  --vylo-ink: #f2f4f5 !important;
+  --vylo-text: #f2f4f5 !important;
+  --vylo-muted: #a6adb7 !important;
+  --vylo-line: #303640 !important;
+  --vylo-brand: #315b4d !important;
+  --vylo-accent: #38bfa0 !important;
+  --vylo-mint: #38bfa0 !important;
+  accent-color: #38bfa0 !important;
+  background: #101216 !important;
+  color: #f2f4f5 !important;
+}
+html.light, html.light body, html.light #root {
+  color-scheme: dark !important;
+  background: #101216 !important;
+  color: #f2f4f5 !important;
+}
+body, #root, .vylo-app-shell {
+  background: #101216 !important;
+  color: #f2f4f5 !important;
+}
+.vylo-site-header {
+  background: rgba(16,18,22,.97) !important;
+  color: #f2f4f5 !important;
+  border-color: #303640 !important;
+}
+.vylo-nav-link-active,
+.vylo-nav-link-active::after,
+#trending-catalog [role="tab"][aria-selected="true"]::after {
+  color: #38bfa0 !important;
+  background-color: #38bfa0 !important;
+}
+.vylo-nav-link-active { background-color: transparent !important; }
+.vylo-discovery-tools form button[type="submit"],
+.vylo-discovery-tools .no-scrollbar > button[aria-pressed="true"],
+.vylo-app-shell main [class*="bg-[#E35B62]"],
+.vylo-app-shell main [class*="bg-[#e35b62]"],
+.vylo-app-shell main [class*="bg-[#D34B55]"],
+.vylo-app-shell main [class*="bg-[#d34b55]"] {
+  background: #315b4d !important;
+  border-color: #315b4d !important;
+  color: #ffffff !important;
+}
+.vylo-app-shell main [class*="text-[#E35B62]"],
+.vylo-app-shell main [class*="text-[#e35b62]"],
+.vylo-app-shell main [class*="text-[#D34B55]"],
+.vylo-app-shell main [class*="text-[#d34b55]"],
+.vylo-app-shell main [class*="text-[#059669]"],
+.vylo-app-shell main [class*="text-[#34D399]"],
+.vylo-product-card h3:hover,
+.vylo-nav-link-active,
+#trending-catalog [role="tab"][aria-selected="true"] {
+  color: #38bfa0 !important;
+}
+.vylo-profile-button.is-active {
+  background: #22262d !important;
+  color: #f2f4f5 !important;
+  box-shadow: inset 0 -2px 0 #38bfa0 !important;
+}
+.vylo-profile-button.is-active .vylo-avatar,
+.vylo-app-shell main [class*="bg-[#E35B62]"],
+.vylo-app-shell main [class*="bg-[#e35b62]"] {
+  background: #315b4d !important;
+  color: #ffffff !important;
+}
+.vylo-discovery-tools form > div,
+.vylo-app-shell main input,
+.vylo-app-shell main select,
+.vylo-app-shell main textarea {
+  background: #181b20 !important;
+  color: #f2f4f5 !important;
+  border-color: #343a44 !important;
+}
