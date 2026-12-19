@@ -994,3 +994,24 @@ html.light .vylo-discovery-tools .no-scrollbar > button:last-child,
 html.dark .vylo-discovery-tools .no-scrollbar > button:last-child {
   border: 0 !important;
 }
+
+
+/* Profile tab active state: readable in both themes */
+html.light .vylo-profile-button.is-active {
+  background: #e4ece6 !important;
+  color: #315b4d !important;
+}
+html.dark .vylo-profile-button.is-active {
+  background: #315b4d !important;
+  color: #ffffff !important;
+}
+html.light .vylo-profile-button.is-active .vylo-avatar {
+  background: #315b4d !important;
+  color: #ffffff !important;
+}
+html.dark .vylo-profile-button.is-active .vylo-avatar {
+  background: #ffffff !important;
+  color: #315b4d !important;
+}
+html.light .vylo-profile-button.is-active:hover { background: #dce7df !important; }
+html.dark .vylo-profile-button.is-active:hover { background: #3b6a59 !important; }
