@@ -81,7 +81,7 @@ const STORAGE_KEYS = {
   legacyOrders: 'vylo_orders_v1',
   recent: 'vylo_recent_v1',
   historyPaused: 'vylo_history_paused_v1',
-  theme: 'vylo_theme_v1',
+  theme: 'vylo_theme_v2',
   sellers: 'vylo_sellers_v1',
   settings: 'vylo_seller_settings_v1',
   userProfile: 'vylo_user_profile_v1',
