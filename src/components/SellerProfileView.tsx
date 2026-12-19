@@ -41,8 +41,6 @@ import type {
 } from '../types';
 
 interface SellerProfileViewProps {
-  theme: ThemeMode;
-  onChangeTheme: (theme: ThemeMode) => void;
   sellers: Seller[];
   activeSeller: Seller;
   products: Product[];
@@ -86,8 +84,6 @@ const fieldInputCls =
   'mt-1.5 min-h-[44px] w-full min-w-0 rounded-xl bg-[#F0F1F4] px-3.5 py-2.5 text-sm text-[#111115] placeholder:text-[#71717A] focus:bg-[#E7E9EE] focus:outline-none dark:bg-[#1E1E25] dark:text-[#F4F4F5] dark:focus:bg-[#25252E]';
 
 export function SellerProfileView({
-  theme,
-  onChangeTheme,
   sellers,
   activeSeller,
   products,
@@ -973,72 +969,6 @@ export function SellerProfileView({
               )}
             </div>
           )}
-
-          {/* Theme Mode Card */}
-          <div className="rounded-3xl bg-white p-5 shadow-[0_1px_2px_rgba(17,17,21,0.04)] dark:bg-[#16161B] dark:shadow-none sm:p-6">
-            <h2 className="font-display text-lg font-bold text-[#111115] dark:text-[#F4F4F5]">
-              Appearance
-            </h2>
-            <p className="mt-0.5 text-xs text-[#52525B] dark:text-[#A1A1AA]">
-              Switch between light and dark theme across the marketplace.
-            </p>
-
-            <div
-              role="radiogroup"
-              aria-label="Theme mode"
-              className="mt-4 grid grid-cols-2 gap-3"
-            >
-              <button
-                type="button"
-                role="radio"
-                aria-checked={theme === 'light'}
-                onClick={() => onChangeTheme('light')}
-                className={`btn-tactile flex flex-col items-start gap-3 rounded-2xl p-4 text-left cursor-pointer transition-colors ${
-                  theme === 'light'
-                    ? 'bg-[#10B981]/15 text-[#111115] dark:text-[#F4F4F5]'
-                    : 'bg-[#F0F1F4] text-[#52525B] hover:bg-[#E6E8EE] dark:bg-[#1E1E25] dark:text-[#A1A1AA] dark:hover:bg-[#25252E]'
-                }`}
-              >
-                <div className="flex w-full items-center justify-between">
-                  <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-white text-[#111115] shadow-xs">
-                    <Sun className="h-4 w-4 text-[#059669]" aria-hidden="true" />
-                  </span>
-                  {theme === 'light' && (
-                    <Check className="h-4 w-4 text-[#059669] dark:text-[#34D399]" aria-hidden="true" />
-                  )}
-                </div>
-                <div>
-                  <p className="text-sm font-semibold text-[#111115] dark:text-[#F4F4F5]">Light</p>
-                  <p className="text-[11px] text-[#52525B] dark:text-[#A1A1AA]">Clean daylight canvas</p>
-                </div>
-              </button>
-
-              <button
-                type="button"
-                role="radio"
-                aria-checked={theme === 'dark'}
-                onClick={() => onChangeTheme('dark')}
-                className={`btn-tactile flex flex-col items-start gap-3 rounded-2xl p-4 text-left cursor-pointer transition-colors ${
-                  theme === 'dark'
-                    ? 'bg-[#10B981]/15 text-[#111115] dark:text-[#F4F4F5]'
-                    : 'bg-[#F0F1F4] text-[#52525B] hover:bg-[#E6E8EE] dark:bg-[#1E1E25] dark:text-[#A1A1AA] dark:hover:bg-[#25252E]'
-                }`}
-              >
-                <div className="flex w-full items-center justify-between">
-                  <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#0B0B0D] text-[#F4F4F5]">
-                    <Moon className="h-4 w-4 text-[#34D399]" aria-hidden="true" />
-                  </span>
-                  {theme === 'dark' && (
-                    <Check className="h-4 w-4 text-[#059669] dark:text-[#34D399]" aria-hidden="true" />
-                  )}
-                </div>
-                <div>
-                  <p className="text-sm font-semibold text-[#111115] dark:text-[#F4F4F5]">Dark</p>
-                  <p className="text-[11px] text-[#52525B] dark:text-[#A1A1AA]">Low-glare studio mode</p>
-                </div>
-              </button>
-            </div>
-          </div>
 
           {/* Storefront & Preferences Card */}
           <div className="rounded-3xl bg-white p-5 shadow-[0_1px_2px_rgba(17,17,21,0.04)] dark:bg-[#16161B] dark:shadow-none sm:p-6">
