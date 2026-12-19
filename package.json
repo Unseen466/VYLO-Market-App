@@ -2,7 +2,7 @@
   "name": "vylo-app",
   "private": true,
   "version": "1.0.0",
-  "description": "An AI-powered global marketplace connecting buyers and sellers, with intelligent search, seller tools and social commerce.",
+  "description": "A global marketplace to discover distinctive finds from independent sellers and local communities.",
   "type": "module",
   "scripts": {
     "dev": "vite --host 0.0.0.0 --port 3000",
