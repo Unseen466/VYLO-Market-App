@@ -219,14 +219,7 @@ export default function App() {
   const [sellers, setSellers] = useState<Seller[]>(() =>
     loadStored(STORAGE_KEYS.sellers, INITIAL_SELLERS)
   );
-  const [theme, setTheme] = useState<ThemeMode>(() => {
-    try {
-      const saved = localStorage.getItem(STORAGE_KEYS.theme);
-      return saved === 'dark' ? 'dark' : 'light';
-    } catch {
-      return 'light';
-    }
-  });
+  const [theme, setTheme] = useState<ThemeMode>('dark');
   const [sellerSettings, setSellerSettings] = useState<SellerSettings>(() => ({
     ...DEFAULT_SELLER_SETTINGS,
     ...loadStored<Partial<SellerSettings>>(STORAGE_KEYS.settings, {}),
@@ -284,23 +277,16 @@ export default function App() {
 
   useEffect(() => {
     const root = document.documentElement;
-    if (theme === 'light') {
-      root.classList.remove('dark');
-      root.classList.add('light');
-    } else {
-      root.classList.remove('light');
-      root.classList.add('dark');
-    }
+    root.classList.remove('light');
+    root.classList.add('dark');
     const metaTheme = document.querySelector('meta[name="theme-color"]');
-    if (metaTheme) {
-      metaTheme.setAttribute('content', theme === 'light' ? '#F5F5F7' : '#0B0B0D');
-    }
+    if (metaTheme) metaTheme.setAttribute('content', '#101216');
     try {
-      localStorage.setItem(STORAGE_KEYS.theme, theme);
+      localStorage.setItem(STORAGE_KEYS.theme, 'dark');
     } catch {
       // Ignore storage failures
     }
-  }, [theme]);
+  }, []);
 
   useEffect(() => {
     if (!toastMessage) return;
@@ -464,9 +450,6 @@ export default function App() {
       }
       const prefs = userState.preferences;
       if (prefs) {
-        if (prefs.theme === 'light' || prefs.theme === 'dark') {
-          setTheme(prefs.theme);
-        }
         if (prefs.seller_settings && Object.keys(prefs.seller_settings).length > 0) {
           setSellerSettings((prev) => ({ ...prev, ...prefs.seller_settings }));
         }
