@@ -355,6 +355,7 @@ export function MarketplaceView({
         <div className="no-scrollbar flex max-w-full items-center gap-2 overflow-x-auto py-0.5">
           <button
             type="button"
+            aria-pressed={!selectedCategoryId}
             onClick={() => onSelectCategoryId(null)}
             className={`min-h-[36px] shrink-0 rounded-full px-3.5 py-1.5 text-xs font-medium whitespace-nowrap cursor-pointer transition-colors ${
               !selectedCategoryId
@@ -372,6 +373,7 @@ export function MarketplaceView({
               <button
                 key={id}
                 type="button"
+                aria-pressed={active}
                 onClick={() => onSelectCategoryId(selectedCategoryId === id ? null : id)}
                 className={`min-h-[36px] shrink-0 rounded-full px-3.5 py-1.5 text-xs font-medium whitespace-nowrap cursor-pointer transition-colors ${
                   active
