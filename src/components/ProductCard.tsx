@@ -63,12 +63,12 @@ export function ProductCard({
 
   return (
     <article
-      className={`group flex flex-col ${
+      className={`vylo-product-card group flex h-full flex-col ${
         masonry ? 'mb-4 break-inside-avoid sm:mb-5' : ''
       }`}
     >
       <div
-        className="relative aspect-[3/4] w-full overflow-hidden rounded-2xl bg-[#ECEEF2] dark:bg-[#16161B] transition-all duration-200"
+        className="vylo-product-media relative aspect-[3/4] w-full overflow-hidden rounded-2xl bg-[#ECEEF2] dark:bg-[#16161B] transition-all duration-200"
       >
         {!imgError && coverImage ? (
           <img

@@ -81,7 +81,7 @@ const STORAGE_KEYS = {
   legacyOrders: 'vylo_orders_v1',
   recent: 'vylo_recent_v1',
   historyPaused: 'vylo_history_paused_v1',
-  theme: 'vylo_theme_v1',
+  theme: 'vylo_theme_v2',
   sellers: 'vylo_sellers_v1',
   settings: 'vylo_seller_settings_v1',
   userProfile: 'vylo_user_profile_v1',
@@ -219,14 +219,7 @@ export default function App() {
   const [sellers, setSellers] = useState<Seller[]>(() =>
     loadStored(STORAGE_KEYS.sellers, INITIAL_SELLERS)
   );
-  const [theme, setTheme] = useState<ThemeMode>(() => {
-    try {
-      const saved = localStorage.getItem(STORAGE_KEYS.theme);
-      return saved === 'light' ? 'light' : 'dark';
-    } catch {
-      return 'dark';
-    }
-  });
+  const [theme] = useState<ThemeMode>('dark');
   const [sellerSettings, setSellerSettings] = useState<SellerSettings>(() => ({
     ...DEFAULT_SELLER_SETTINGS,
     ...loadStored<Partial<SellerSettings>>(STORAGE_KEYS.settings, {}),
@@ -284,23 +277,16 @@ export default function App() {
 
   useEffect(() => {
     const root = document.documentElement;
-    if (theme === 'light') {
-      root.classList.remove('dark');
-      root.classList.add('light');
-    } else {
-      root.classList.remove('light');
-      root.classList.add('dark');
-    }
+    root.classList.remove('light');
+    root.classList.add('dark');
     const metaTheme = document.querySelector('meta[name="theme-color"]');
-    if (metaTheme) {
-      metaTheme.setAttribute('content', theme === 'light' ? '#F5F5F7' : '#0B0B0D');
-    }
+    if (metaTheme) metaTheme.setAttribute('content', '#101216');
     try {
-      localStorage.setItem(STORAGE_KEYS.theme, theme);
+      localStorage.setItem(STORAGE_KEYS.theme, 'dark');
     } catch {
       // Ignore storage failures
     }
-  }, [theme]);
+  }, []);
 
   useEffect(() => {
     if (!toastMessage) return;
@@ -464,9 +450,6 @@ export default function App() {
       }
       const prefs = userState.preferences;
       if (prefs) {
-        if (prefs.theme === 'light' || prefs.theme === 'dark') {
-          setTheme(prefs.theme);
-        }
         if (prefs.seller_settings && Object.keys(prefs.seller_settings).length > 0) {
           setSellerSettings((prev) => ({ ...prev, ...prefs.seller_settings }));
         }
@@ -1447,7 +1430,7 @@ export default function App() {
   const sellerMap = new Map(sellers.map((s) => [s.id, s]));
 
   return (
-    <div className="min-h-screen flex flex-col overflow-x-clip bg-[#F5F5F7] text-[#111115] transition-colors duration-200 dark:bg-[#0B0B0D] dark:text-[#F4F4F5]">
+    <div className="vylo-app-shell min-h-screen flex flex-col overflow-x-clip">
       <Header
         activeTab={activeTab}
         onSelectTab={handleSelectTab}
@@ -1457,7 +1440,7 @@ export default function App() {
         onOpenBag={() => setIsBagOpen(true)}
       />
 
-      <main className="mx-auto w-full min-w-0 max-w-[1360px] flex-1 px-3 pb-24 pt-2 sm:px-6 md:pb-20 md:pt-4">
+      <main className="mx-auto w-full min-w-0 max-w-[1680px] flex-1 px-4 pb-24 pt-3 sm:px-6 lg:px-8 md:pb-20">
         <div key={isOnboardingOpen ? 'onboarding' : activeTab} className="animate-vylo-view">
           {isOnboardingOpen ? (
             <OnboardingFlow
@@ -1558,8 +1541,6 @@ export default function App() {
 
               {activeTab === 'profile' && activeSeller && (
                 <SellerProfileView
-                  theme={theme}
-                  onChangeTheme={setTheme}
                   sellers={sellers}
                   activeSeller={activeSeller}
                   products={products}
