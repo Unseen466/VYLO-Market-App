@@ -43,13 +43,13 @@ export function MobileBottomNav({
                 type="button"
                 onClick={() => onSelectTab(id)}
                 aria-label={label}
-                className="relative flex h-10 w-10 items-center justify-center rounded-full text-[#52525B] transition-transform duration-150 active:scale-90 hover:text-[#111115] cursor-pointer focus-visible:outline-2 focus-visible:outline-[#10B981] dark:text-[#A1A1AA] dark:hover:text-[#F4F4F5] sm:h-11 sm:w-11"
+                className="relative flex h-10 w-10 items-center justify-center rounded-full text-[#52525B] transition-transform duration-150 active:scale-90 hover:text-[#111115] cursor-pointer focus-visible:outline-2 focus-visible:outline-[#38BFA0] dark:text-[#A1A1AA] dark:hover:text-[#F4F4F5] sm:h-11 sm:w-11"
               >
                 <Icon className="h-5 w-5 stroke-[1.85] sm:h-[21px] sm:w-[21px]" aria-hidden="true" />
                 {id === 'inbox' && unreadInboxCount > 0 && (
                   <span
                     aria-hidden="true"
-                    className="absolute top-2 right-2 h-2 w-2 rounded-full bg-[#10B981]"
+                    className="absolute top-2 right-2 h-2 w-2 rounded-full bg-[#38BFA0]"
                   />
                 )}
               </button>
@@ -64,13 +64,13 @@ export function MobileBottomNav({
             onClick={() => onSelectTab(activeItem.id)}
             aria-label={activeItem.label}
             aria-current="page"
-            className="animate-vylo-circle-detach relative flex h-[48px] w-[48px] shrink-0 items-center justify-center rounded-full bg-[#111115] text-white shadow-[0_10px_28px_rgba(17,17,21,0.22)] active:scale-95 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10B981] dark:bg-[#F4F4F5] dark:text-[#0B0B0D] dark:shadow-[0_12px_32px_rgba(0,0,0,0.75)] sm:h-[54px] sm:w-[54px]"
+            className="animate-vylo-circle-detach relative flex h-[48px] w-[48px] shrink-0 items-center justify-center rounded-full bg-[#38BFA0] text-[#042F2E] shadow-[0_10px_28px_rgba(17,17,21,0.22)] active:scale-95 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#38BFA0] dark:bg-[#38BFA0] dark:text-[#042F2E] dark:shadow-[0_12px_32px_rgba(0,0,0,0.75)] sm:h-[54px] sm:w-[54px]"
           >
             <activeItem.Icon className="h-5 w-5 stroke-[2.3] sm:h-[22px] sm:w-[22px]" aria-hidden="true" />
             {activeItem.id === 'inbox' && unreadInboxCount > 0 && (
               <span
                 aria-hidden="true"
-                className="absolute top-2 right-2 h-2 w-2 rounded-full bg-[#10B981] sm:top-2.5 sm:right-2.5"
+                className="absolute top-2 right-2 h-2 w-2 rounded-full bg-[#042F2E] sm:top-2.5 sm:right-2.5"
               />
             )}
           </button>
@@ -84,13 +84,13 @@ export function MobileBottomNav({
                 type="button"
                 onClick={() => onSelectTab(id)}
                 aria-label={label}
-                className="relative flex h-10 w-10 items-center justify-center rounded-full text-[#52525B] transition-transform duration-150 active:scale-90 hover:text-[#111115] cursor-pointer focus-visible:outline-2 focus-visible:outline-[#10B981] dark:text-[#A1A1AA] dark:hover:text-[#F4F4F5] sm:h-11 sm:w-11"
+                className="relative flex h-10 w-10 items-center justify-center rounded-full text-[#52525B] transition-transform duration-150 active:scale-90 hover:text-[#111115] cursor-pointer focus-visible:outline-2 focus-visible:outline-[#38BFA0] dark:text-[#A1A1AA] dark:hover:text-[#F4F4F5] sm:h-11 sm:w-11"
               >
                 <Icon className="h-5 w-5 stroke-[1.85] sm:h-[21px] sm:w-[21px]" aria-hidden="true" />
                 {id === 'inbox' && unreadInboxCount > 0 && (
                   <span
                     aria-hidden="true"
-                    className="absolute top-2 right-2 h-2 w-2 rounded-full bg-[#10B981]"
+                    className="absolute top-2 right-2 h-2 w-2 rounded-full bg-[#38BFA0]"
                   />
                 )}
               </button>

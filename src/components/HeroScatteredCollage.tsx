@@ -343,7 +343,7 @@ export function HeroScatteredCollage({ onSelectCategory }: HeroScatteredCollageP
                 startLoop();
               }
             }}
-            className={`group/scatter relative block overflow-hidden rounded-2xl bg-[#E4E6EC] text-left shadow-[0_10px_24px_rgba(17,17,21,0.14)] transition-shadow duration-200 will-change-transform hover:shadow-[0_18px_36px_rgba(17,17,21,0.24)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#10B981] cursor-pointer dark:bg-[#1B1B21] dark:shadow-[0_14px_30px_rgba(0,0,0,0.55)] dark:hover:shadow-[0_20px_42px_rgba(0,0,0,0.75)] ${item.cardClass}`}
+            className={`group/scatter relative block overflow-hidden rounded-2xl bg-[#E4E6EC] text-left shadow-[0_10px_24px_rgba(17,17,21,0.14)] transition-shadow duration-200 will-change-transform hover:shadow-[0_18px_36px_rgba(17,17,21,0.24)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#38BFA0] cursor-pointer dark:bg-[#1B1B21] dark:shadow-[0_14px_30px_rgba(0,0,0,0.55)] dark:hover:shadow-[0_20px_42px_rgba(0,0,0,0.75)] ${item.cardClass}`}
           >
             <img
               src={item.src}

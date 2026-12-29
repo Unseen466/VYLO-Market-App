@@ -251,7 +251,7 @@ export function ProductDetailModal({
           type="button"
           onClick={onClose}
           aria-label="Close listing details"
-          className="btn-tactile absolute top-3.5 right-3.5 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-[#ECEEF2]/95 text-[#111115] backdrop-blur-md cursor-pointer hover:bg-[#DFE2E8] focus-visible:outline-2 focus-visible:outline-[#10B981] dark:bg-[#1E1E25]/95 dark:text-[#F4F4F5] dark:hover:bg-[#27272F] sm:top-4 sm:right-4 sm:h-10 sm:w-10"
+          className="btn-tactile absolute top-3.5 right-3.5 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-[#ECEEF2]/95 text-[#111115] backdrop-blur-md cursor-pointer hover:bg-[#DFE2E8] focus-visible:outline-2 focus-visible:outline-[#38BFA0] dark:bg-[#1E1E25]/95 dark:text-[#F4F4F5] dark:hover:bg-[#27272F] sm:top-4 sm:right-4 sm:h-10 sm:w-10"
         >
           <X className="h-4 w-4" aria-hidden="true" />
         </button>
@@ -308,7 +308,7 @@ export function ProductDetailModal({
             <div className="flex min-w-0 flex-col justify-between md:col-span-6">
               <div>
                 {breadcrumbs.length > 0 && (
-                  <p className="pr-10 text-xs font-medium text-[#059669] dark:text-[#34D399]">
+                  <p className="pr-10 text-xs font-medium text-[#167563] dark:text-[#38BFA0]">
                     {breadcrumbs.join(' › ')}
                   </p>
                 )}
@@ -324,7 +324,7 @@ export function ProductDetailModal({
                   <p
                     className={`font-money text-2xl font-semibold tabular-nums ${
                       isFree
-                        ? 'text-[#059669] dark:text-[#34D399]'
+                        ? 'text-[#167563] dark:text-[#38BFA0]'
                         : 'text-[#111115] dark:text-[#F4F4F5]'
                     }`}
                   >
@@ -370,7 +370,7 @@ export function ProductDetailModal({
                     type="button"
                     onClick={handlePrimaryAction}
                     disabled={isUnavailable}
-                    className="btn-tactile flex-1 min-h-[44px] rounded-full bg-[#10B981] px-5 py-2.5 text-sm font-semibold text-[#042F2E] cursor-pointer hover:bg-[#34D399] disabled:cursor-not-allowed disabled:opacity-45"
+                    className="btn-tactile flex-1 min-h-[44px] rounded-full bg-[#38BFA0] px-5 py-2.5 text-sm font-semibold text-[#042F2E] cursor-pointer hover:bg-[#38BFA0] disabled:cursor-not-allowed disabled:opacity-45"
                   >
                     {primaryActionLabel}
                   </button>
@@ -384,7 +384,7 @@ export function ProductDetailModal({
                     <Heart
                       className={`h-4 w-4 ${
                         isSaved
-                          ? 'animate-vylo-pop fill-[#059669] text-[#059669] dark:fill-[#34D399] dark:text-[#34D399]'
+                          ? 'animate-vylo-pop fill-[#167563] text-[#167563] dark:fill-[#38BFA0] dark:text-[#38BFA0]'
                           : ''
                       }`}
                       aria-hidden="true"
@@ -426,7 +426,7 @@ export function ProductDetailModal({
                           {active && (
                             <span
                               aria-hidden="true"
-                              className="absolute inset-x-0 bottom-0 h-[2px] rounded-full bg-[#10B981]"
+                              className="absolute inset-x-0 bottom-0 h-[2px] rounded-full bg-[#38BFA0]"
                             />
                           )}
                         </button>
@@ -522,7 +522,7 @@ export function ProductDetailModal({
                         <button
                           type="button"
                           onClick={() => onOpenInboxForProduct(product)}
-                          className="btn-tactile mt-3 inline-flex min-h-[36px] items-center gap-2 rounded-full bg-[#ECEEF2] px-4 py-1.5 text-xs font-medium text-[#059669] cursor-pointer hover:bg-[#DFE2E8] dark:bg-[#1E1E25] dark:text-[#34D399] dark:hover:bg-[#262630]"
+                          className="btn-tactile mt-3 inline-flex min-h-[36px] items-center gap-2 rounded-full bg-[#ECEEF2] px-4 py-1.5 text-xs font-medium text-[#167563] cursor-pointer hover:bg-[#DFE2E8] dark:bg-[#1E1E25] dark:text-[#38BFA0] dark:hover:bg-[#262630]"
                         >
                           <span>Continue conversation in Inbox →</span>
                         </button>
@@ -588,7 +588,7 @@ export function ProductDetailModal({
             <Heart
               className={`h-5 w-5 ${
                 isSaved
-                  ? 'animate-vylo-pop fill-[#059669] text-[#059669] dark:fill-[#34D399] dark:text-[#34D399]'
+                  ? 'animate-vylo-pop fill-[#167563] text-[#167563] dark:fill-[#38BFA0] dark:text-[#38BFA0]'
                   : ''
               }`}
               aria-hidden="true"
@@ -599,7 +599,7 @@ export function ProductDetailModal({
             type="button"
             onClick={handlePrimaryAction}
             disabled={isUnavailable}
-            className="btn-tactile flex-1 min-h-[48px] rounded-full bg-[#10B981] px-5 py-2.5 text-sm font-semibold text-[#042F2E] cursor-pointer hover:bg-[#34D399] disabled:cursor-not-allowed disabled:opacity-45"
+            className="btn-tactile flex-1 min-h-[48px] rounded-full bg-[#38BFA0] px-5 py-2.5 text-sm font-semibold text-[#042F2E] cursor-pointer hover:bg-[#38BFA0] disabled:cursor-not-allowed disabled:opacity-45"
           >
             {primaryActionLabel}
           </button>

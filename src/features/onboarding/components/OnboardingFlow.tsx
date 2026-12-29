@@ -340,7 +340,7 @@ export function OnboardingFlow({
           className="mt-3.5 h-1.5 w-full overflow-hidden rounded-full bg-[#ECEEF2] dark:bg-[#22222A]"
         >
           <div
-            className="h-full rounded-full bg-[#10B981] transition-transform duration-300 ease-out origin-left"
+            className="h-full rounded-full bg-[#38BFA0] transition-transform duration-300 ease-out origin-left"
             style={{ transform: `scaleX(${progressPercent / 100})` }}
           />
         </div>
@@ -360,9 +360,9 @@ export function OnboardingFlow({
                 }}
                 className={`text-[11px] transition-colors ${
                   isActive
-                    ? 'font-semibold text-[#059669] dark:text-[#34D399]'
+                    ? 'font-semibold text-[#167563] dark:text-[#38BFA0]'
                     : isCompleted
-                      ? 'font-medium text-[#111115] cursor-pointer hover:text-[#059669] dark:text-[#E4E4E7]'
+                      ? 'font-medium text-[#111115] cursor-pointer hover:text-[#167563] dark:text-[#E4E4E7]'
                       : 'text-[#71717A] cursor-default'
                 }`}
               >
@@ -421,7 +421,7 @@ export function OnboardingFlow({
                   <button
                     type="button"
                     onClick={() => goNext(false)}
-                    className="btn-tactile inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full bg-[#10B981] px-5 py-2.5 text-sm font-semibold text-[#042F2E] cursor-pointer hover:bg-[#34D399]"
+                    className="btn-tactile inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full bg-[#38BFA0] px-5 py-2.5 text-sm font-semibold text-[#042F2E] cursor-pointer hover:bg-[#38BFA0]"
                   >
                     <span>Continue setup</span>
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -487,7 +487,7 @@ export function OnboardingFlow({
                         </p>
                       )}
                       {authNotice && (
-                        <p className="text-xs font-medium text-[#059669] dark:text-[#34D399]">
+                        <p className="text-xs font-medium text-[#167563] dark:text-[#38BFA0]">
                           {authNotice}
                         </p>
                       )}
@@ -495,7 +495,7 @@ export function OnboardingFlow({
                       <button
                         type="submit"
                         disabled={authBusy}
-                        className="btn-tactile inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-full bg-[#10B981] px-5 py-2.5 text-sm font-semibold text-[#042F2E] cursor-pointer hover:bg-[#34D399] disabled:opacity-50"
+                        className="btn-tactile inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-full bg-[#38BFA0] px-5 py-2.5 text-sm font-semibold text-[#042F2E] cursor-pointer hover:bg-[#38BFA0] disabled:opacity-50"
                       >
                         <span>
                           {authBusy
@@ -517,7 +517,7 @@ export function OnboardingFlow({
                       <button
                         type="button"
                         onClick={() => goNext(false)}
-                        className="btn-tactile inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-full bg-[#10B981] px-5 py-2.5 text-sm font-semibold text-[#042F2E] cursor-pointer hover:bg-[#34D399]"
+                        className="btn-tactile inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-full bg-[#38BFA0] px-5 py-2.5 text-sm font-semibold text-[#042F2E] cursor-pointer hover:bg-[#38BFA0]"
                       >
                         <span>Get started</span>
                         <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -534,7 +534,7 @@ export function OnboardingFlow({
                       <button
                         type="button"
                         onClick={() => goNext(false)}
-                        className="font-medium text-[#059669] underline underline-offset-4 cursor-pointer hover:text-[#047857] dark:text-[#34D399]"
+                        className="font-medium text-[#167563] underline underline-offset-4 cursor-pointer hover:text-[#167563] dark:text-[#38BFA0]"
                       >
                         Personalise first
                       </button>
@@ -609,7 +609,7 @@ export function OnboardingFlow({
                     onClick={() => onChangeOnboarding({ intent: id })}
                     className={`btn-tactile flex flex-col items-start justify-between gap-4 rounded-2xl p-5 text-left cursor-pointer transition-colors ${
                       selected
-                        ? 'bg-[#10B981]/14 text-[#111115] dark:bg-[#10B981]/20 dark:text-[#F4F4F5]'
+                        ? 'bg-[#38BFA0]/14 text-[#111115] dark:bg-[#38BFA0]/20 dark:text-[#F4F4F5]'
                         : 'bg-[#F5F5F7] text-[#111115] hover:bg-[#ECEEF2] dark:bg-[#1D1D24] dark:text-[#F4F4F5] dark:hover:bg-[#24242E]'
                     }`}
                   >
@@ -617,7 +617,7 @@ export function OnboardingFlow({
                       <span
                         className={`flex h-10 w-10 items-center justify-center rounded-xl ${
                           selected
-                            ? 'bg-[#10B981] text-[#042F2E]'
+                            ? 'bg-[#38BFA0] text-[#042F2E]'
                             : 'bg-white text-[#111115] dark:bg-[#16161B] dark:text-[#F4F4F5]'
                         }`}
                       >
@@ -625,7 +625,7 @@ export function OnboardingFlow({
                       </span>
                       {selected && (
                         <Check
-                          className="h-4 w-4 text-[#059669] dark:text-[#34D399]"
+                          className="h-4 w-4 text-[#167563] dark:text-[#38BFA0]"
                           aria-hidden="true"
                         />
                       )}
@@ -656,7 +656,7 @@ export function OnboardingFlow({
                   interests later.
                 </p>
               </div>
-              <span className="font-money text-xs tabular-nums text-[#059669] dark:text-[#34D399]">
+              <span className="font-money text-xs tabular-nums text-[#167563] dark:text-[#38BFA0]">
                 {onboarding.interestCategoryIds.length} selected
               </span>
             </div>
@@ -672,7 +672,7 @@ export function OnboardingFlow({
                     onClick={() => handleToggleInterest(item.id)}
                     className={`btn-tactile flex items-start justify-between gap-3 rounded-2xl p-4 text-left cursor-pointer transition-colors ${
                       selected
-                        ? 'bg-[#10B981]/14 text-[#111115] dark:bg-[#10B981]/20 dark:text-[#F4F4F5]'
+                        ? 'bg-[#38BFA0]/14 text-[#111115] dark:bg-[#38BFA0]/20 dark:text-[#F4F4F5]'
                         : 'bg-[#F5F5F7] text-[#111115] hover:bg-[#ECEEF2] dark:bg-[#1D1D24] dark:text-[#F4F4F5] dark:hover:bg-[#24242E]'
                     }`}
                   >
@@ -685,7 +685,7 @@ export function OnboardingFlow({
                     <span
                       className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full ${
                         selected
-                          ? 'bg-[#10B981] text-[#042F2E]'
+                          ? 'bg-[#38BFA0] text-[#042F2E]'
                           : 'bg-white dark:bg-[#16161B]'
                       }`}
                     >
@@ -910,7 +910,7 @@ export function OnboardingFlow({
                       onClick={() => onChangeOnboarding({ sellerType: opt.id })}
                       className={`btn-tactile rounded-2xl p-4 text-left cursor-pointer transition-colors ${
                         selected
-                          ? 'bg-[#10B981]/14 text-[#111115] dark:bg-[#10B981]/20 dark:text-[#F4F4F5]'
+                          ? 'bg-[#38BFA0]/14 text-[#111115] dark:bg-[#38BFA0]/20 dark:text-[#F4F4F5]'
                           : 'bg-[#F5F5F7] text-[#111115] hover:bg-[#ECEEF2] dark:bg-[#1D1D24] dark:text-[#F4F4F5] dark:hover:bg-[#24242E]'
                       }`}
                     >
@@ -1100,7 +1100,7 @@ export function OnboardingFlow({
                     onClick={() => onChangeOnboarding({ selectedPlanId: tierId })}
                     className={`btn-tactile flex flex-col justify-between rounded-2xl p-5 text-left cursor-pointer transition-colors ${
                       selected
-                        ? 'bg-[#10B981]/14 text-[#111115] dark:bg-[#10B981]/20 dark:text-[#F4F4F5]'
+                        ? 'bg-[#38BFA0]/14 text-[#111115] dark:bg-[#38BFA0]/20 dark:text-[#F4F4F5]'
                         : 'bg-[#F5F5F7] text-[#111115] hover:bg-[#ECEEF2] dark:bg-[#1D1D24] dark:text-[#F4F4F5] dark:hover:bg-[#24242E]'
                     }`}
                   >
@@ -1108,12 +1108,12 @@ export function OnboardingFlow({
                       <div className="flex items-center justify-between gap-2">
                         <p className="font-display text-lg font-bold">{plan.name}</p>
                         {plan.recommendedForFirstTime ? (
-                          <span className="text-[11px] font-semibold text-[#059669] dark:text-[#34D399]">
+                          <span className="text-[11px] font-semibold text-[#167563] dark:text-[#38BFA0]">
                             Recommended to start
                           </span>
                         ) : selected ? (
                           <Check
-                            className="h-4 w-4 text-[#059669] dark:text-[#34D399]"
+                            className="h-4 w-4 text-[#167563] dark:text-[#38BFA0]"
                             aria-hidden="true"
                           />
                         ) : null}
@@ -1141,7 +1141,7 @@ export function OnboardingFlow({
                         {plan.highlights.slice(0, 5).map((item) => (
                           <li key={item} className="flex items-start gap-2">
                             <Check
-                              className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#059669] dark:text-[#34D399]"
+                              className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#167563] dark:text-[#38BFA0]"
                               aria-hidden="true"
                             />
                             <span>{item}</span>
@@ -1152,7 +1152,7 @@ export function OnboardingFlow({
 
                     <div className="mt-5 pt-2 text-xs font-semibold">
                       {selected ? (
-                        <span className="text-[#059669] dark:text-[#34D399]">Selected plan</span>
+                        <span className="text-[#167563] dark:text-[#38BFA0]">Selected plan</span>
                       ) : (
                         <span className="text-[#52525B] dark:text-[#A1A1AA]">Select {plan.name}</span>
                       )}
@@ -1164,7 +1164,7 @@ export function OnboardingFlow({
 
             <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-[#F5F5F7] px-4 py-3 text-xs text-[#52525B] dark:bg-[#1D1D24] dark:text-[#A1A1AA]">
               <span className="inline-flex items-center gap-2">
-                <Globe2 className="h-3.5 w-3.5 text-[#059669] dark:text-[#34D399]" aria-hidden="true" />
+                <Globe2 className="h-3.5 w-3.5 text-[#167563] dark:text-[#38BFA0]" aria-hidden="true" />
                 <span>
                   Prices shown in {selectedCurrency} for {userProfile.country}. No automatic charges
                   occur during onboarding.
@@ -1183,7 +1183,7 @@ export function OnboardingFlow({
           <div className="space-y-6">
             <div className="flex flex-col justify-between gap-6 md:flex-row md:items-center">
               <div className="max-w-xl space-y-2">
-                <div className="inline-flex items-center gap-2 text-xs font-semibold text-[#059669] dark:text-[#34D399]">
+                <div className="inline-flex items-center gap-2 text-xs font-semibold text-[#167563] dark:text-[#38BFA0]">
                   <Sparkles className="h-4 w-4" aria-hidden="true" />
                   <span>Setup complete</span>
                 </div>
@@ -1232,7 +1232,7 @@ export function OnboardingFlow({
                 <p className="text-[11px] font-medium text-[#52525B] dark:text-[#A1A1AA]">
                   Seller plan
                 </p>
-                <p className="mt-1 font-display text-sm font-semibold text-[#059669] dark:text-[#34D399]">
+                <p className="mt-1 font-display text-sm font-semibold text-[#167563] dark:text-[#38BFA0]">
                   {MEMBERSHIP_PLANS[onboarding.selectedPlanId].name}
                 </p>
                 <p className="mt-0.5 text-xs text-[#71717A]">
@@ -1246,7 +1246,7 @@ export function OnboardingFlow({
                 <button
                   type="button"
                   onClick={() => onCompleteOnboarding('marketplace')}
-                  className="btn-tactile inline-flex min-h-[46px] items-center gap-2 rounded-full bg-[#10B981] px-6 py-2.5 text-sm font-semibold text-[#042F2E] cursor-pointer hover:bg-[#34D399]"
+                  className="btn-tactile inline-flex min-h-[46px] items-center gap-2 rounded-full bg-[#38BFA0] px-6 py-2.5 text-sm font-semibold text-[#042F2E] cursor-pointer hover:bg-[#38BFA0]"
                 >
                   <Compass className="h-4 w-4" aria-hidden="true" />
                   <span>Explore marketplace</span>
@@ -1256,7 +1256,7 @@ export function OnboardingFlow({
                   <button
                     type="button"
                     onClick={() => onCompleteOnboarding('create')}
-                    className="btn-tactile inline-flex min-h-[46px] items-center gap-2 rounded-full bg-[#10B981] px-6 py-2.5 text-sm font-semibold text-[#042F2E] cursor-pointer hover:bg-[#34D399]"
+                    className="btn-tactile inline-flex min-h-[46px] items-center gap-2 rounded-full bg-[#38BFA0] px-6 py-2.5 text-sm font-semibold text-[#042F2E] cursor-pointer hover:bg-[#38BFA0]"
                   >
                     <Plus className="h-4 w-4" aria-hidden="true" />
                     <span>Create first listing</span>
@@ -1315,7 +1315,7 @@ export function OnboardingFlow({
               <button
                 type="button"
                 onClick={() => goNext(false)}
-                className="btn-tactile inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#10B981] px-5 py-2 text-xs font-semibold text-[#042F2E] cursor-pointer hover:bg-[#34D399]"
+                className="btn-tactile inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#38BFA0] px-5 py-2 text-xs font-semibold text-[#042F2E] cursor-pointer hover:bg-[#38BFA0]"
               >
                 <span>
                   {currentStep === 'membership' ||

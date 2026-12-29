@@ -44,7 +44,7 @@ interface CategoryDatum {
   stockValue: number;
 }
 
-const CHART_SHADES = ['#10B981', '#34D399', '#A1A1AA', '#71717A', '#52525B', '#3F3F46'];
+const CHART_SHADES = ['#38BFA0', '#38BFA0', '#A1A1AA', '#71717A', '#52525B', '#3F3F46'];
 
 function formatShortDate(date: Date): string {
   return date.toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
@@ -78,10 +78,10 @@ function ShopifySeriesTooltip({ active, payload, view, showComparison }: SalesTo
           <>
             <div className="flex items-center justify-between gap-4">
               <span className="flex items-center gap-1.5 text-[#52525B] dark:text-[#A1A1AA]">
-                <span className="h-2 w-2 rounded-full bg-[#10B981]" />
+                <span className="h-2 w-2 rounded-full bg-[#38BFA0]" />
                 Sales
               </span>
-              <span className="font-money font-semibold text-[#059669] dark:text-[#34D399]">
+              <span className="font-money font-semibold text-[#167563] dark:text-[#38BFA0]">
                 ${datum.sales.toLocaleString()}
               </span>
             </div>
@@ -103,7 +103,7 @@ function ShopifySeriesTooltip({ active, payload, view, showComparison }: SalesTo
           </>
         ) : (
           <>
-            <p className="font-money font-semibold text-[#059669] dark:text-[#34D399]">
+            <p className="font-money font-semibold text-[#167563] dark:text-[#38BFA0]">
               {datum.ordersCount} {datum.ordersCount === 1 ? 'order' : 'orders'}
             </p>
             <p className="font-money text-[#3F3F46] dark:text-[#D4D4D8]">{datum.unitsSold} units sold</p>
@@ -133,7 +133,7 @@ function CategoryBreakdownTooltip({ active, payload }: CategoryTooltipProps) {
     <div className="rounded-xl bg-white px-3.5 py-2.5 shadow-lg dark:bg-[#22222A] dark:shadow-xl">
       <p className="text-xs font-semibold text-[#111115] dark:text-[#F4F4F5]">{datum.category}</p>
       <div className="mt-1 space-y-0.5 text-xs tabular-nums">
-        <p className="font-money font-semibold text-[#059669] dark:text-[#34D399]">
+        <p className="font-money font-semibold text-[#167563] dark:text-[#38BFA0]">
           ${datum.sales.toLocaleString()} sales
         </p>
         <p className="font-money text-[#52525B] dark:text-[#A1A1AA]">{datum.units} units in stock</p>
@@ -349,7 +349,7 @@ export function SellerAnalyticsSummary({
                 <span
                   className={`font-money text-xs font-medium tabular-nums ${
                     growthDeltaPct >= 0
-                      ? 'text-[#059669] dark:text-[#34D399]'
+                      ? 'text-[#167563] dark:text-[#38BFA0]'
                       : 'text-[#DC2626] dark:text-[#F87171]'
                   }`}
                 >
@@ -394,7 +394,7 @@ export function SellerAnalyticsSummary({
         {chartView === 'sales' && (
           <div className="mt-3 flex flex-wrap items-center gap-4 text-[11px] text-[#52525B] dark:text-[#A1A1AA]">
             <span className="inline-flex items-center gap-1.5">
-              <span className="h-0.5 w-3.5 rounded-full bg-[#10B981]" />
+              <span className="h-0.5 w-3.5 rounded-full bg-[#38BFA0]" />
               <span>{timeframeLabel}</span>
             </span>
             {showComparison && (
@@ -415,8 +415,8 @@ export function SellerAnalyticsSummary({
               >
                 <defs>
                   <linearGradient id="vyloSalesGradient" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#10B981" stopOpacity={isLight ? 0.22 : 0.3} />
-                    <stop offset="95%" stopColor="#10B981" stopOpacity={0} />
+                    <stop offset="5%" stopColor="#38BFA0" stopOpacity={isLight ? 0.22 : 0.3} />
+                    <stop offset="95%" stopColor="#38BFA0" stopOpacity={0} />
                   </linearGradient>
                 </defs>
                 <CartesianGrid strokeDasharray="3 3" vertical={false} stroke={gridStroke} />
@@ -454,10 +454,10 @@ export function SellerAnalyticsSummary({
                 <Area
                   type="monotone"
                   dataKey="sales"
-                  stroke="#10B981"
+                  stroke="#38BFA0"
                   strokeWidth={2.25}
                   fill="url(#vyloSalesGradient)"
-                  activeDot={{ r: 4.5, fill: '#10B981', strokeWidth: 0 }}
+                  activeDot={{ r: 4.5, fill: '#38BFA0', strokeWidth: 0 }}
                 />
               </AreaChart>
             </ResponsiveContainer>
@@ -488,7 +488,7 @@ export function SellerAnalyticsSummary({
                   }
                   cursor={{ fill: cursorFill }}
                 />
-                <Bar dataKey="ordersCount" fill="#10B981" radius={[6, 6, 0, 0]} maxBarSize={32} />
+                <Bar dataKey="ordersCount" fill="#38BFA0" radius={[6, 6, 0, 0]} maxBarSize={32} />
               </BarChart>
             </ResponsiveContainer>
           </div>

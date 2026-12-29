@@ -234,7 +234,7 @@ export function InboxView({
                 Inbox
               </h1>
               {counts.totalUnread > 0 && (
-                <span className="inline-flex shrink-0 items-center rounded-full bg-[#10B981]/15 px-2.5 py-1 font-money text-xs font-semibold tabular-nums text-[#059669] dark:text-[#34D399]">
+                <span className="inline-flex shrink-0 items-center rounded-full bg-[#38BFA0]/15 px-2.5 py-1 font-money text-xs font-semibold tabular-nums text-[#167563] dark:text-[#38BFA0]">
                   {counts.totalUnread} unread
                 </span>
               )}
@@ -311,7 +311,7 @@ export function InboxView({
                     onClick={() => setStatusFilter(chip.id)}
                     className={`btn-tactile inline-flex min-h-[32px] shrink-0 items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium whitespace-nowrap cursor-pointer ${
                       active
-                        ? 'bg-[#10B981] font-semibold text-[#042F2E]'
+                        ? 'bg-[#38BFA0] font-semibold text-[#042F2E]'
                         : 'bg-[#F0F1F4] text-[#3F3F46] hover:bg-[#E4E6EC] dark:bg-[#1E1E25] dark:text-[#D4D4D8] dark:hover:bg-[#27272F]'
                     }`}
                   >
@@ -373,7 +373,7 @@ export function InboxView({
                     key={thread.id}
                     type="button"
                     onClick={() => handleOpenThread(thread)}
-                    className={`group flex w-full items-center gap-3 rounded-2xl p-2.5 text-left transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-[#10B981] ${
+                    className={`group flex w-full items-center gap-3 rounded-2xl p-2.5 text-left transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-[#38BFA0] ${
                       isSelected
                         ? 'bg-[#ECEEF2] dark:bg-[#22222B]'
                         : 'bg-transparent hover:bg-[#F5F5F7] dark:hover:bg-[#1C1C23]'
@@ -397,7 +397,7 @@ export function InboxView({
                       {thread.unread && (
                         <span
                           aria-label="Unread conversation"
-                          className="absolute top-0.5 right-0.5 h-2.5 w-2.5 rounded-full bg-[#10B981] shadow-[0_0_0_2px_#FFFFFF] dark:shadow-[0_0_0_2px_#16161B]"
+                          className="absolute top-0.5 right-0.5 h-2.5 w-2.5 rounded-full bg-[#38BFA0] shadow-[0_0_0_2px_#FFFFFF] dark:shadow-[0_0_0_2px_#16161B]"
                         />
                       )}
                     </div>
@@ -423,7 +423,7 @@ export function InboxView({
                           {product?.title ?? 'Marketplace Listing'}
                         </span>
                         {product && (
-                          <span className="shrink-0 font-money text-[11px] font-semibold tabular-nums text-[#059669] dark:text-[#34D399]">
+                          <span className="shrink-0 font-money text-[11px] font-semibold tabular-nums text-[#167563] dark:text-[#38BFA0]">
                             {formatListingPrice(
                               product.price,
                               product.currency,
@@ -447,7 +447,7 @@ export function InboxView({
 
                         <div className="flex shrink-0 items-center gap-1">
                           {hasPending && (
-                            <span className="rounded-full bg-[#10B981]/15 px-2 py-0.5 text-[10px] font-semibold text-[#059669] dark:text-[#34D399]">
+                            <span className="rounded-full bg-[#38BFA0]/15 px-2 py-0.5 text-[10px] font-semibold text-[#167563] dark:text-[#38BFA0]">
                               Offer
                             </span>
                           )}
@@ -474,7 +474,7 @@ export function InboxView({
         >
           {!activeThread ? (
             <div className="flex flex-1 flex-col items-center justify-center p-8 text-center">
-              <div className="flex h-14 w-14 items-center justify-center rounded-full bg-[#F0F1F4] text-[#059669] dark:bg-[#1E1E25] dark:text-[#34D399]">
+              <div className="flex h-14 w-14 items-center justify-center rounded-full bg-[#F0F1F4] text-[#167563] dark:bg-[#1E1E25] dark:text-[#38BFA0]">
                 <MessageSquare className="h-6 w-6" aria-hidden="true" />
               </div>
               <h2 className="mt-4 font-display text-lg font-semibold text-[#111115] dark:text-[#F4F4F5]">
@@ -519,7 +519,7 @@ export function InboxView({
                       <span
                         className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-semibold ${
                           activeThread.role === 'selling'
-                            ? 'bg-[#10B981]/15 text-[#059669] dark:text-[#34D399]'
+                            ? 'bg-[#38BFA0]/15 text-[#167563] dark:text-[#38BFA0]'
                             : 'bg-[#ECEEF2] text-[#3F3F46] dark:bg-[#25252E] dark:text-[#D4D4D8]'
                         }`}
                       >
@@ -559,7 +559,7 @@ export function InboxView({
                     aria-label={activeThread.hasMeetup ? 'Clear meetup tag' : 'Plan meetup'}
                     className={`btn-tactile flex h-8 w-8 items-center justify-center gap-1.5 rounded-full text-xs font-medium cursor-pointer sm:h-9 sm:w-auto sm:px-3 ${
                       activeThread.hasMeetup
-                        ? 'bg-[#10B981]/20 text-[#059669] dark:text-[#34D399]'
+                        ? 'bg-[#38BFA0]/20 text-[#167563] dark:text-[#38BFA0]'
                         : 'bg-[#ECEEF2] text-[#27272A] hover:bg-[#DFE2E8] dark:bg-[#22222A] dark:text-[#E4E4E7] dark:hover:bg-[#2C2C36]'
                     }`}
                   >
@@ -605,7 +605,7 @@ export function InboxView({
                         {activeProduct.title}
                       </p>
                       <div className="mt-0.5 flex items-center gap-2 text-xs text-[#52525B] dark:text-[#A1A1AA]">
-                        <span className="shrink-0 font-money font-semibold tabular-nums text-[#059669] dark:text-[#34D399]">
+                        <span className="shrink-0 font-money font-semibold tabular-nums text-[#167563] dark:text-[#38BFA0]">
                           {formatListingPrice(
                             activeProduct.price,
                             activeProduct.currency,
@@ -635,7 +635,7 @@ export function InboxView({
                       <button
                         type="button"
                         onClick={() => onQuickAdd(activeProduct)}
-                        className="btn-tactile inline-flex min-h-[34px] items-center gap-1.5 rounded-full bg-[#10B981] px-3.5 py-1.5 text-xs font-semibold text-[#042F2E] cursor-pointer hover:bg-[#34D399]"
+                        className="btn-tactile inline-flex min-h-[34px] items-center gap-1.5 rounded-full bg-[#38BFA0] px-3.5 py-1.5 text-xs font-semibold text-[#042F2E] cursor-pointer hover:bg-[#38BFA0]"
                       >
                         <ShoppingBag className="h-3.5 w-3.5" aria-hidden="true" />
                         <span>Add to Bag</span>
@@ -647,7 +647,7 @@ export function InboxView({
 
               {/* Meetup Plan Banner */}
               {activeThread.hasMeetup && (
-                <div className="flex items-center gap-2 bg-[#10B981]/12 px-4 py-2 text-xs font-medium text-[#059669] dark:text-[#34D399] sm:px-6">
+                <div className="flex items-center gap-2 bg-[#38BFA0]/12 px-4 py-2 text-xs font-medium text-[#167563] dark:text-[#38BFA0] sm:px-6">
                   <CalendarCheck className="h-4 w-4 shrink-0" aria-hidden="true" />
                   <span>{activeThread.meetupNote || 'Local pickup / meetup marked on this thread'}</span>
                 </div>
@@ -669,7 +669,7 @@ export function InboxView({
                       <div
                         className={`max-w-[85%] rounded-2xl px-4 py-2.5 text-sm leading-relaxed sm:max-w-[75%] ${
                           isMe
-                            ? 'rounded-br-md bg-[#10B981] font-medium text-[#042F2E]'
+                            ? 'rounded-br-md bg-[#38BFA0] font-medium text-[#042F2E]'
                             : 'rounded-bl-md bg-[#F0F1F4] text-[#111115] dark:bg-[#22222A] dark:text-[#F4F4F5]'
                         }`}
                       >
@@ -692,7 +692,7 @@ export function InboxView({
                               <span
                                 className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-semibold ${
                                   offer.status === 'accepted'
-                                    ? 'bg-[#10B981]/20 text-[#059669] dark:text-[#34D399]'
+                                    ? 'bg-[#38BFA0]/20 text-[#167563] dark:text-[#38BFA0]'
                                     : offer.status === 'declined'
                                       ? 'bg-[#FEE2E2] text-[#991B1B] dark:bg-[#F87171]/20 dark:text-[#FCA5A5]'
                                       : isMe
@@ -728,7 +728,7 @@ export function InboxView({
                                   onClick={() =>
                                     onRespondToOffer(activeThread.id, msg.id, 'accepted')
                                   }
-                                  className="btn-tactile inline-flex min-h-[32px] flex-1 items-center justify-center gap-1 rounded-full bg-[#10B981] px-3 py-1 text-xs font-semibold text-[#042F2E] cursor-pointer hover:bg-[#34D399]"
+                                  className="btn-tactile inline-flex min-h-[32px] flex-1 items-center justify-center gap-1 rounded-full bg-[#38BFA0] px-3 py-1 text-xs font-semibold text-[#042F2E] cursor-pointer hover:bg-[#38BFA0]"
                                 >
                                   <Check className="h-3.5 w-3.5" aria-hidden="true" />
                                   <span>Accept</span>
@@ -777,7 +777,7 @@ export function InboxView({
 
                 {showOfferInput && (
                   <div className="mb-2.5 flex min-w-0 items-center gap-2 rounded-2xl bg-[#ECEEF2] p-2 dark:bg-[#121216]">
-                    <Tag className="ml-1.5 h-4 w-4 shrink-0 text-[#059669] dark:text-[#34D399]" aria-hidden="true" />
+                    <Tag className="ml-1.5 h-4 w-4 shrink-0 text-[#167563] dark:text-[#38BFA0]" aria-hidden="true" />
                     <span className="shrink-0 font-money text-xs font-medium text-[#52525B] dark:text-[#A1A1AA]">
                       {activeProduct?.currency ?? 'USD'}
                     </span>
@@ -816,7 +816,7 @@ export function InboxView({
                     aria-label="Attach price offer"
                     className={`btn-tactile inline-flex h-[42px] shrink-0 items-center gap-1.5 rounded-full px-3 text-xs font-medium cursor-pointer sm:px-3.5 ${
                       showOfferInput
-                        ? 'bg-[#10B981]/20 text-[#059669] dark:text-[#34D399]'
+                        ? 'bg-[#38BFA0]/20 text-[#167563] dark:text-[#38BFA0]'
                         : 'bg-[#ECEEF2] text-[#27272A] hover:bg-[#DFE2E8] dark:bg-[#22222A] dark:text-[#E4E4E7] dark:hover:bg-[#2C2C36]'
                     }`}
                   >
@@ -836,7 +836,7 @@ export function InboxView({
                   <button
                     type="submit"
                     aria-label="Send message"
-                    className="btn-tactile flex h-[42px] w-[42px] shrink-0 items-center justify-center rounded-full bg-[#10B981] text-[#042F2E] cursor-pointer hover:bg-[#34D399]"
+                    className="btn-tactile flex h-[42px] w-[42px] shrink-0 items-center justify-center rounded-full bg-[#38BFA0] text-[#042F2E] cursor-pointer hover:bg-[#38BFA0]"
                   >
                     <Send className="h-4 w-4" aria-hidden="true" />
                   </button>

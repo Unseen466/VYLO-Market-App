@@ -79,7 +79,7 @@ export function CategoriesView({
         <button
           type="button"
           onClick={() => onOpenCreateListing(selectedCategoryId ?? undefined)}
-          className="btn-tactile inline-flex min-h-[42px] shrink-0 items-center justify-center gap-2 rounded-full bg-[#10B981] px-5 py-2 text-xs font-semibold text-[#042F2E] whitespace-nowrap cursor-pointer hover:bg-[#34D399]"
+          className="btn-tactile inline-flex min-h-[42px] shrink-0 items-center justify-center gap-2 rounded-full bg-[#38BFA0] px-5 py-2 text-xs font-semibold text-[#042F2E] whitespace-nowrap cursor-pointer hover:bg-[#38BFA0]"
         >
           <Plus className="h-4 w-4" aria-hidden="true" />
           <span>List an Item</span>
@@ -128,7 +128,7 @@ export function CategoriesView({
           {selectedCategory && !selectedCategory.active ? (
             <Lock className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
           ) : (
-            <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-[#059669] dark:text-[#34D399]" aria-hidden="true" />
+            <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-[#167563] dark:text-[#38BFA0]" aria-hidden="true" />
           )}
           <p className="leading-relaxed">{activePolicyNotice}</p>
         </div>
@@ -177,7 +177,7 @@ export function CategoriesView({
                 <button
                   type="button"
                   onClick={() => onBrowseInMarketplace(selectedCategoryId)}
-                  className="btn-tactile inline-flex min-h-[38px] items-center gap-1.5 rounded-full bg-[#10B981] px-4 py-1.5 text-xs font-semibold text-[#042F2E] cursor-pointer hover:bg-[#34D399]"
+                  className="btn-tactile inline-flex min-h-[38px] items-center gap-1.5 rounded-full bg-[#38BFA0] px-4 py-1.5 text-xs font-semibold text-[#042F2E] cursor-pointer hover:bg-[#38BFA0]"
                 >
                   <span>Filter in Marketplace</span>
                   <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -202,7 +202,7 @@ export function CategoriesView({
                       >
                         <span>{child.label}</span>
                         {count > 0 && (
-                          <span className="font-money text-[11px] tabular-nums text-[#059669] dark:text-[#34D399]">
+                          <span className="font-money text-[11px] tabular-nums text-[#167563] dark:text-[#38BFA0]">
                             {count}
                           </span>
                         )}

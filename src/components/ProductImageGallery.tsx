@@ -127,7 +127,7 @@ export function ProductImageGallery({ product }: ProductImageGalleryProps) {
         ) : (
           <div className="flex h-full w-full flex-col justify-between bg-gradient-to-br from-[#F0F1F4] to-[#E4E6EC] p-6 dark:from-[#1C1C23] dark:to-[#131317]">
             <div className="flex items-center justify-between text-[#52525B] dark:text-[#A1A1AA]">
-              <FallbackIcon className="h-7 w-7 text-[#059669] dark:text-[#34D399]" aria-hidden="true" />
+              <FallbackIcon className="h-7 w-7 text-[#167563] dark:text-[#38BFA0]" aria-hidden="true" />
               <span className="font-money text-xs tabular-nums">{product.sku}</span>
             </div>
             <div>

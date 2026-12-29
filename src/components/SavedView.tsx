@@ -85,7 +85,7 @@ export function SavedView({
                 <div>
                   <p className="font-semibold text-[#111115] dark:text-[#F4F4F5]">{seller.name}</p>
                   <p className="mt-1 flex items-center gap-1.5 text-xs text-[#52525B] dark:text-[#A1A1AA]">
-                    <MapPin className="h-3.5 w-3.5 text-[#059669] dark:text-[#34D399]" aria-hidden="true" />
+                    <MapPin className="h-3.5 w-3.5 text-[#167563] dark:text-[#38BFA0]" aria-hidden="true" />
                     <span>
                       {seller.city}, {seller.country} · {seller.specialty}
                     </span>
@@ -104,7 +104,7 @@ export function SavedView({
                     onClick={() => onToggleFollowSeller(seller.id)}
                     className="btn-tactile inline-flex min-h-[40px] items-center gap-1.5 rounded-full bg-[#ECEEF2] px-3.5 py-1.5 text-xs font-medium text-[#111115] cursor-pointer hover:bg-[#DFE2E8] dark:bg-[#22222A] dark:text-[#F4F4F5] dark:hover:bg-[#2B2B35]"
                   >
-                    <UserCheck className="h-3.5 w-3.5 text-[#059669] dark:text-[#34D399]" aria-hidden="true" />
+                    <UserCheck className="h-3.5 w-3.5 text-[#167563] dark:text-[#38BFA0]" aria-hidden="true" />
                     <span>Following</span>
                   </button>
                 </div>

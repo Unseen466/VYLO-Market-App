@@ -219,7 +219,14 @@ export default function App() {
   const [sellers, setSellers] = useState<Seller[]>(() =>
     loadStored(STORAGE_KEYS.sellers, INITIAL_SELLERS)
   );
-  const [theme] = useState<ThemeMode>('dark');
+  const [theme, setTheme] = useState<ThemeMode>(() => {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEYS.theme);
+      return saved === 'light' ? 'light' : 'dark';
+    } catch {
+      return 'dark';
+    }
+  });
   const [sellerSettings, setSellerSettings] = useState<SellerSettings>(() => ({
     ...DEFAULT_SELLER_SETTINGS,
     ...loadStored<Partial<SellerSettings>>(STORAGE_KEYS.settings, {}),
@@ -277,16 +284,23 @@ export default function App() {
 
   useEffect(() => {
     const root = document.documentElement;
-    root.classList.remove('light');
-    root.classList.add('dark');
+    if (theme === 'light') {
+      root.classList.remove('dark');
+      root.classList.add('light');
+    } else {
+      root.classList.remove('light');
+      root.classList.add('dark');
+    }
     const metaTheme = document.querySelector('meta[name="theme-color"]');
-    if (metaTheme) metaTheme.setAttribute('content', '#101216');
+    if (metaTheme) {
+      metaTheme.setAttribute('content', theme === 'light' ? '#F7F7F5' : '#101216');
+    }
     try {
-      localStorage.setItem(STORAGE_KEYS.theme, 'dark');
+      localStorage.setItem(STORAGE_KEYS.theme, theme);
     } catch {
       // Ignore storage failures
     }
-  }, []);
+  }, [theme]);
 
   useEffect(() => {
     if (!toastMessage) return;
@@ -450,6 +464,9 @@ export default function App() {
       }
       const prefs = userState.preferences;
       if (prefs) {
+        if (prefs.theme === 'light' || prefs.theme === 'dark') {
+          setTheme(prefs.theme);
+        }
         if (prefs.seller_settings && Object.keys(prefs.seller_settings).length > 0) {
           setSellerSettings((prev) => ({ ...prev, ...prefs.seller_settings }));
         }
@@ -1541,6 +1558,8 @@ export default function App() {
 
               {activeTab === 'profile' && activeSeller && (
                 <SellerProfileView
+                  theme={theme}
+                  onChangeTheme={setTheme}
                   sellers={sellers}
                   activeSeller={activeSeller}
                   products={products}

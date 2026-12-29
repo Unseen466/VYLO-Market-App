@@ -77,9 +77,9 @@ export function CategoryGrid({
             key={cat.id}
             type="button"
             onClick={() => onSelectCategory(cat.id)}
-            className={`btn-tactile group flex min-h-[76px] items-center justify-between gap-3 rounded-2xl p-4 text-left transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-[#10B981] ${
+            className={`btn-tactile group flex min-h-[76px] items-center justify-between gap-3 rounded-2xl p-4 text-left transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-[#38BFA0] ${
               isSelected
-                ? 'bg-[#10B981]/15'
+                ? 'bg-[#38BFA0]/15'
                 : isDisabled
                   ? 'bg-white opacity-70 shadow-[0_1px_2px_rgba(17,17,21,0.04)] hover:bg-[#ECEEF2] dark:bg-[#16161B] dark:shadow-none dark:hover:bg-[#1B1B21]'
                   : 'bg-white shadow-[0_1px_2px_rgba(17,17,21,0.04)] hover:bg-[#ECEEF2] dark:bg-[#16161B] dark:shadow-none dark:hover:bg-[#1E1E25]'
@@ -89,7 +89,7 @@ export function CategoryGrid({
               <div
                 className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${
                   isSelected
-                    ? 'bg-[#10B981]/20 text-[#059669] dark:text-[#34D399]'
+                    ? 'bg-[#38BFA0]/20 text-[#167563] dark:text-[#38BFA0]'
                     : 'bg-[#F0F1F4] text-[#111115] dark:bg-[#22222A] dark:text-[#F4F4F5]'
                 }`}
               >

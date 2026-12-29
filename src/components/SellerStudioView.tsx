@@ -308,7 +308,7 @@ export function SellerStudioView({
           <button
             type="button"
             onClick={onOpenCreateListing}
-            className="btn-tactile group/create inline-flex min-h-[42px] shrink-0 items-center justify-center gap-2 rounded-full bg-[#10B981] px-5 py-2 text-xs font-semibold text-[#042F2E] whitespace-nowrap cursor-pointer hover:bg-[#34D399]"
+            className="btn-tactile group/create inline-flex min-h-[42px] shrink-0 items-center justify-center gap-2 rounded-full bg-[#38BFA0] px-5 py-2 text-xs font-semibold text-[#042F2E] whitespace-nowrap cursor-pointer hover:bg-[#38BFA0]"
           >
             <Plus
               className="h-4 w-4 transition-transform duration-200 group-hover/create:rotate-90"
@@ -350,7 +350,7 @@ export function SellerStudioView({
                     ? 'bg-[#DC2626]'
                     : capacity.isNearLimit
                       ? 'bg-[#D97706]'
-                      : 'bg-[#10B981]'
+                      : 'bg-[#38BFA0]'
                 }`}
                 style={{ width: `${Math.max(capacity.currentCount > 0 ? 4 : 0, capacity.usagePercent)}%` }}
               />
@@ -364,7 +364,7 @@ export function SellerStudioView({
             onClick={() => setStudioSection('billing')}
             className={`btn-tactile min-h-[36px] rounded-full px-3.5 py-1.5 text-xs font-semibold cursor-pointer ${
               capacity.isAtOrOverLimit || capacity.isNearLimit
-                ? 'bg-[#10B981] text-[#042F2E] hover:bg-[#34D399]'
+                ? 'bg-[#38BFA0] text-[#042F2E] hover:bg-[#38BFA0]'
                 : 'bg-[#F0F1F4] text-[#111115] hover:bg-[#E4E6EC] dark:bg-[#22222A] dark:text-[#F4F4F5] dark:hover:bg-[#2B2B35]'
             }`}
           >
@@ -374,7 +374,7 @@ export function SellerStudioView({
       </div>
 
       {studioNotice && (
-        <div className="flex items-center justify-between gap-3 rounded-2xl bg-[#10B981]/12 px-4 py-2.5 text-xs font-medium text-[#042F2E] dark:bg-[#10B981]/15 dark:text-[#D1FAE5]">
+        <div className="flex items-center justify-between gap-3 rounded-2xl bg-[#38BFA0]/12 px-4 py-2.5 text-xs font-medium text-[#042F2E] dark:bg-[#38BFA0]/15 dark:text-[#D7F4ED]">
           <span>{studioNotice}</span>
           <button
             type="button"
@@ -401,7 +401,7 @@ export function SellerStudioView({
       <div className="grid grid-cols-2 gap-3.5 sm:gap-4 lg:grid-cols-4">
         <div className="rounded-2xl bg-white p-4 shadow-[0_1px_2px_rgba(17,17,21,0.04)] dark:bg-[#16161B] dark:shadow-none sm:p-5">
           <p className="text-xs font-medium text-[#52525B] dark:text-[#A1A1AA]">Total Sales</p>
-          <p className="mt-2 font-money text-2xl font-semibold tabular-nums text-[#059669] dark:text-[#34D399]">
+          <p className="mt-2 font-money text-2xl font-semibold tabular-nums text-[#167563] dark:text-[#38BFA0]">
             ${totalSales.toLocaleString()}
           </p>
           <p className="mt-1 truncate text-[11px] text-[#71717A]">
@@ -467,7 +467,7 @@ export function SellerStudioView({
               {filteredProducts.length}
             </span>
             {entitlements.staffAccountsLimit !== 1 && (
-              <span className="text-[11px] font-medium text-[#059669] dark:text-[#34D399]">
+              <span className="text-[11px] font-medium text-[#167563] dark:text-[#38BFA0]">
                 · Up to {entitlements.staffAccountsLimit ?? 'unlimited'} staff seats
               </span>
             )}
@@ -540,7 +540,7 @@ export function SellerStudioView({
                   onBulkUpdateListingStatus(selectedIds, 'active');
                   setSelectedIds([]);
                 }}
-                className="rounded-full bg-[#10B981] px-3 py-1 font-semibold text-[#042F2E] cursor-pointer hover:bg-[#34D399]"
+                className="rounded-full bg-[#38BFA0] px-3 py-1 font-semibold text-[#042F2E] cursor-pointer hover:bg-[#38BFA0]"
               >
                 Set Active
               </button>
@@ -688,7 +688,7 @@ export function SellerStudioView({
                               e.target.checked ? filteredProducts.map((p) => p.id) : []
                             )
                           }
-                          className="h-3.5 w-3.5 accent-[#10B981]"
+                          className="h-3.5 w-3.5 accent-[#38BFA0]"
                         />
                       </th>
                     )}
@@ -718,7 +718,7 @@ export function SellerStudioView({
                               aria-label={`Select ${product.title}`}
                               checked={selectedIds.includes(product.id)}
                               onChange={() => toggleSelectId(product.id)}
-                              className="h-3.5 w-3.5 accent-[#10B981]"
+                              className="h-3.5 w-3.5 accent-[#38BFA0]"
                             />
                           </td>
                         )}
@@ -746,7 +746,7 @@ export function SellerStudioView({
                           <span
                             className={
                               inStock
-                                ? 'font-medium text-[#059669] dark:text-[#34D399]'
+                                ? 'font-medium text-[#167563] dark:text-[#38BFA0]'
                                 : 'text-[#52525B] dark:text-[#A1A1AA]'
                             }
                           >

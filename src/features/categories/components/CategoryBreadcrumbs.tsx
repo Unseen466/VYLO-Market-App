@@ -39,7 +39,7 @@ export function CategoryBreadcrumbs({
               aria-current={isLast ? 'page' : undefined}
               className={`min-h-[32px] rounded-md px-1.5 py-1 transition-colors cursor-pointer ${
                 isLast
-                  ? 'font-semibold text-[#059669] dark:text-[#34D399]'
+                  ? 'font-semibold text-[#167563] dark:text-[#38BFA0]'
                   : 'text-[#52525B] hover:text-[#111115] dark:text-[#A1A1AA] dark:hover:text-[#F4F4F5]'
               }`}
             >
