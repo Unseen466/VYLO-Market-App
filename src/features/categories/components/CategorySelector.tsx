@@ -104,7 +104,7 @@ export function CategorySelector({ value, onChange }: CategorySelectorProps) {
                       Paused
                     </span>
                   ) : value === node.id ? (
-                    <Check className="h-3.5 w-3.5 text-[#059669] dark:text-[#34D399] shrink-0" aria-hidden="true" />
+                    <Check className="h-3.5 w-3.5 text-[#167563] dark:text-[#38BFA0] shrink-0" aria-hidden="true" />
                   ) : null}
                 </button>
               );
@@ -206,7 +206,7 @@ export function CategorySelector({ value, onChange }: CategorySelectorProps) {
           {!selectable ? (
             <Lock className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
           ) : (
-            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#059669] dark:text-[#34D399]" aria-hidden="true" />
+            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#167563] dark:text-[#38BFA0]" aria-hidden="true" />
           )}
           <div>
             <p className="font-semibold text-[#111115] dark:text-[#F4F4F5]">

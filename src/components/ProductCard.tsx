@@ -63,12 +63,12 @@ export function ProductCard({
 
   return (
     <article
-      className={`group flex flex-col ${
+      className={`vylo-product-card group flex h-full flex-col ${
         masonry ? 'mb-4 break-inside-avoid sm:mb-5' : ''
       }`}
     >
       <div
-        className="relative aspect-[3/4] w-full overflow-hidden rounded-2xl bg-[#ECEEF2] dark:bg-[#16161B] transition-all duration-200"
+        className="vylo-product-media relative aspect-[3/4] w-full overflow-hidden rounded-2xl bg-[#ECEEF2] dark:bg-[#16161B] transition-all duration-200"
       >
         {!imgError && coverImage ? (
           <img
@@ -86,7 +86,7 @@ export function ProductCard({
             className="flex h-full w-full cursor-pointer flex-col justify-between bg-gradient-to-br from-[#F0F1F4] to-[#E4E6EC] p-4 transition-colors hover:from-[#E6E8EE] hover:to-[#DADDE6] dark:from-[#1A1A20] dark:to-[#131317] dark:hover:from-[#202028] dark:hover:to-[#16161B]"
           >
             <div className="flex items-center justify-between text-[#52525B] dark:text-[#A1A1AA]">
-              <FallbackIcon className="h-5 w-5 text-[#059669] dark:text-[#34D399]" aria-hidden="true" />
+              <FallbackIcon className="h-5 w-5 text-[#167563] dark:text-[#38BFA0]" aria-hidden="true" />
               <span className="font-mono text-[10px] uppercase tracking-wider text-[#52525B] dark:text-[#A1A1AA]">
                 {categoryNode?.label ?? product.category}
               </span>
@@ -127,15 +127,15 @@ export function ProductCard({
             e.stopPropagation();
             onToggleSave(product.id);
           }}
-          className={`btn-tactile absolute top-2.5 right-2.5 flex h-10 w-10 items-center justify-center rounded-full backdrop-blur-md transition-all duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#10B981] sm:h-9 sm:w-9 ${
+          className={`btn-tactile absolute top-2.5 right-2.5 flex h-10 w-10 items-center justify-center rounded-full backdrop-blur-md transition-all duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#38BFA0] sm:h-9 sm:w-9 ${
             isSaved
-              ? 'bg-[#0B0B0D]/85 text-[#34D399]'
+              ? 'bg-[#0B0B0D]/85 text-[#38BFA0]'
               : 'bg-[#0B0B0D]/70 text-[#F4F4F5] hover:bg-[#0B0B0D]'
           }`}
         >
           <Heart
             className={`h-4 w-4 ${
-              isSaved ? 'animate-vylo-pop fill-[#34D399] text-[#34D399]' : 'text-[#F4F4F5]'
+              isSaved ? 'animate-vylo-pop fill-[#38BFA0] text-[#38BFA0]' : 'text-[#F4F4F5]'
             }`}
             aria-hidden="true"
           />
@@ -150,7 +150,7 @@ export function ProductCard({
               onQuickAdd(product);
             }}
             disabled={isSold}
-            className="btn-tactile group/add absolute right-2.5 bottom-2.5 flex h-10 w-10 items-center justify-center rounded-full bg-[#F4F4F5]/95 text-[#0B0B0D] shadow-md backdrop-blur-md transition-all duration-150 hover:bg-[#10B981] hover:text-[#042F2E] disabled:cursor-not-allowed disabled:opacity-45 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#10B981] sm:h-9 sm:w-9 md:opacity-0 md:group-hover:opacity-100 md:focus-visible:opacity-100"
+            className="btn-tactile group/add absolute right-2.5 bottom-2.5 flex h-10 w-10 items-center justify-center rounded-full bg-[#F4F4F5]/95 text-[#0B0B0D] shadow-md backdrop-blur-md transition-all duration-150 hover:bg-[#38BFA0] hover:text-[#042F2E] disabled:cursor-not-allowed disabled:opacity-45 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#38BFA0] sm:h-9 sm:w-9 md:opacity-0 md:group-hover:opacity-100 md:focus-visible:opacity-100"
           >
             <Plus
               className="h-4 w-4 transition-transform duration-200 group-hover/add:rotate-90"
@@ -163,7 +163,7 @@ export function ProductCard({
       <div className="px-1 pt-2">
         <h3
           onClick={() => onInspect(product)}
-          className="cursor-pointer text-[13px] font-medium leading-snug text-[#111115] dark:text-[#F4F4F5] line-clamp-2 transition-colors duration-150 hover:text-[#059669] dark:hover:text-[#34D399]"
+          className="cursor-pointer text-[13px] font-medium leading-snug text-[#111115] dark:text-[#F4F4F5] line-clamp-2 transition-colors duration-150 hover:text-[#167563] dark:hover:text-[#38BFA0]"
         >
           {product.title}
         </h3>
@@ -172,7 +172,7 @@ export function ProductCard({
           <div className="flex items-baseline gap-1.5 min-w-0">
             <span
               className={`font-money text-xs font-semibold tabular-nums shrink-0 ${
-                isFree ? 'text-[#059669] dark:text-[#34D399]' : 'text-[#111115] dark:text-[#F4F4F5]'
+                isFree ? 'text-[#167563] dark:text-[#38BFA0]' : 'text-[#111115] dark:text-[#F4F4F5]'
               }`}
             >
               {formattedPrice}

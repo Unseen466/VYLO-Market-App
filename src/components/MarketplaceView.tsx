@@ -315,9 +315,9 @@ export function MarketplaceView({
   const sectionTitle = activeCategoryNode ? activeCategoryNode.label : 'For you';
 
   return (
-    <div className="space-y-4 md:space-y-9">
+    <div className="vylo-marketplace space-y-4 md:space-y-7">
       {/* Native Mobile Search & Swipeable Category Strip (replaces website hero on mobile) */}
-      <div className="min-w-0 space-y-3 pt-1 md:hidden">
+      <div className="vylo-discovery-tools min-w-0 space-y-3 pt-1">
         <form onSubmit={handleSearchSubmit}>
           <label htmlFor="vylo-mobile-search" className="sr-only">
             Search VYLO pins, makers, or cities
@@ -345,7 +345,7 @@ export function MarketplaceView({
             <button
               type="submit"
               aria-label="Search"
-              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#10B981] text-[#042F2E] cursor-pointer"
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#38BFA0] text-[#042F2E] cursor-pointer"
             >
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -355,6 +355,7 @@ export function MarketplaceView({
         <div className="no-scrollbar flex max-w-full items-center gap-2 overflow-x-auto py-0.5">
           <button
             type="button"
+            aria-pressed={!selectedCategoryId}
             onClick={() => onSelectCategoryId(null)}
             className={`min-h-[36px] shrink-0 rounded-full px-3.5 py-1.5 text-xs font-medium whitespace-nowrap cursor-pointer transition-colors ${
               !selectedCategoryId
@@ -372,6 +373,7 @@ export function MarketplaceView({
               <button
                 key={id}
                 type="button"
+                aria-pressed={active}
                 onClick={() => onSelectCategoryId(selectedCategoryId === id ? null : id)}
                 className={`min-h-[36px] shrink-0 rounded-full px-3.5 py-1.5 text-xs font-medium whitespace-nowrap cursor-pointer transition-colors ${
                   active
@@ -386,7 +388,7 @@ export function MarketplaceView({
           <button
             type="button"
             onClick={onOpenCategoriesDirectory}
-            className="min-h-[36px] shrink-0 rounded-full bg-white px-3.5 py-1.5 text-xs font-medium text-[#059669] shadow-[0_1px_2px_rgba(17,17,21,0.04)] whitespace-nowrap cursor-pointer hover:bg-[#ECEEF2] dark:bg-[#16161B] dark:text-[#34D399] dark:shadow-none dark:hover:bg-[#1E1E24]"
+            className="min-h-[36px] shrink-0 rounded-full bg-white px-3.5 py-1.5 text-xs font-medium text-[#167563] shadow-[0_1px_2px_rgba(17,17,21,0.04)] whitespace-nowrap cursor-pointer hover:bg-[#ECEEF2] dark:bg-[#16161B] dark:text-[#38BFA0] dark:shadow-none dark:hover:bg-[#1E1E24]"
           >
             Browse all
           </button>
@@ -394,7 +396,7 @@ export function MarketplaceView({
       </div>
 
       {/* Desktop Architectural Split Hero */}
-      <section className="hidden items-center gap-6 pt-2 md:grid md:grid-cols-12 lg:gap-10">
+      <section className="vylo-hero hidden" aria-hidden="true">
         <div className="min-w-0 space-y-5 md:col-span-6">
           <h1
             className="font-display font-bold tracking-[-0.03em] text-[#111115] dark:text-[#F4F4F5]"
@@ -441,7 +443,7 @@ export function MarketplaceView({
               <button
                 type="submit"
                 aria-label="Search marketplace"
-                className="btn-tactile flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#10B981] text-[#042F2E] cursor-pointer hover:bg-[#34D399] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10B981]"
+                className="btn-tactile flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#38BFA0] text-[#042F2E] cursor-pointer hover:bg-[#38BFA0] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#38BFA0]"
               >
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </button>
@@ -476,7 +478,7 @@ export function MarketplaceView({
               <button
                 type="button"
                 onClick={onOpenOnboarding}
-                className="btn-tactile inline-flex min-h-[54px] w-full items-center justify-center gap-2.5 rounded-full bg-[#10B981] px-8 py-3.5 text-base font-bold text-[#042F2E] shadow-[0_8px_24px_rgba(16,185,129,0.28)] cursor-pointer hover:bg-[#34D399] sm:w-auto"
+                className="btn-tactile inline-flex min-h-[54px] w-full items-center justify-center gap-2.5 rounded-full bg-[#38BFA0] px-8 py-3.5 text-base font-bold text-[#042F2E] shadow-[0_8px_24px_rgba(16,185,129,0.28)] cursor-pointer hover:bg-[#38BFA0] sm:w-auto"
               >
                 <span>{onboarding.status === 'in_progress' ? 'Resume setup' : 'Get started'}</span>
                 <ArrowRight className="h-5 w-5" aria-hidden="true" />
@@ -486,7 +488,7 @@ export function MarketplaceView({
         )}
 
       {/* Desktop Quick Category Icon Discovery Bar */}
-      <section aria-label="Quick categories" className="hidden py-3 md:block">
+      <section aria-label="Quick categories" className="hidden">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex flex-wrap items-center gap-5 lg:gap-7">
             {QUICK_CATEGORIES.map(({ id, label, Icon }) => {
@@ -498,12 +500,12 @@ export function MarketplaceView({
                   key={id}
                   type="button"
                   onClick={() => onSelectCategoryId(selectedCategoryId === id ? null : id)}
-                  className="group/cat flex flex-col items-center gap-2 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#10B981]"
+                  className="group/cat flex flex-col items-center gap-2 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#38BFA0]"
                 >
                   <span
                     className={`flex h-12 w-12 items-center justify-center rounded-2xl transition-all duration-150 ${
                       isSelected
-                        ? 'bg-[#10B981]/15 text-[#059669] dark:bg-[#10B981]/20 dark:text-[#34D399]'
+                        ? 'bg-[#38BFA0]/15 text-[#167563] dark:bg-[#38BFA0]/20 dark:text-[#38BFA0]'
                         : 'bg-white text-[#3F3F46] shadow-[0_1px_2px_rgba(17,17,21,0.04)] group-hover/cat:bg-[#ECEEF2] group-hover/cat:text-[#111115] dark:bg-[#16161B] dark:text-[#D4D4D8] dark:shadow-none dark:group-hover/cat:bg-[#1E1E24] dark:group-hover/cat:text-[#F4F4F5]'
                     }`}
                   >
@@ -512,7 +514,7 @@ export function MarketplaceView({
                   <span
                     className={`text-xs font-medium tracking-tight transition-colors ${
                       isSelected
-                        ? 'font-semibold text-[#059669] dark:text-[#34D399]'
+                        ? 'font-semibold text-[#167563] dark:text-[#38BFA0]'
                         : 'text-[#52525B] group-hover/cat:text-[#111115] dark:text-[#A1A1AA] dark:group-hover/cat:text-[#F4F4F5]'
                     }`}
                   >
@@ -525,7 +527,7 @@ export function MarketplaceView({
             <button
               type="button"
               onClick={onOpenCategoriesDirectory}
-              className="group/cat flex flex-col items-center gap-2 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#10B981]"
+              className="group/cat flex flex-col items-center gap-2 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#38BFA0]"
             >
               <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-[#3F3F46] shadow-[0_1px_2px_rgba(17,17,21,0.04)] transition-all duration-150 group-hover/cat:bg-[#ECEEF2] group-hover/cat:text-[#111115] dark:bg-[#16161B] dark:text-[#D4D4D8] dark:shadow-none dark:group-hover/cat:bg-[#1E1E24] dark:group-hover/cat:text-[#F4F4F5]">
                 <LayoutGrid className="h-5 w-5 stroke-[1.75]" aria-hidden="true" />
@@ -541,7 +543,7 @@ export function MarketplaceView({
           <button
             type="button"
             onClick={onOpenCategoriesDirectory}
-            className="btn-tactile inline-flex min-h-[40px] items-center gap-1.5 text-xs font-semibold text-[#27272A] whitespace-nowrap shrink-0 cursor-pointer hover:text-[#059669] dark:text-[#E4E4E7] dark:hover:text-[#34D399]"
+            className="btn-tactile inline-flex min-h-[40px] items-center gap-1.5 text-xs font-semibold text-[#27272A] whitespace-nowrap shrink-0 cursor-pointer hover:text-[#167563] dark:text-[#E4E4E7] dark:hover:text-[#38BFA0]"
           >
             <span>Browse all categories</span>
             <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -713,7 +715,7 @@ export function MarketplaceView({
                     <p className="font-display text-sm font-semibold text-[#111115] dark:text-[#F4F4F5]">
                       Price Range
                     </p>
-                    <span className="font-money text-[11px] tabular-nums text-[#059669] dark:text-[#34D399]">
+                    <span className="font-money text-[11px] tabular-nums text-[#167563] dark:text-[#38BFA0]">
                       {displayedProducts.length} matching
                     </span>
                   </div>
@@ -807,7 +809,7 @@ export function MarketplaceView({
                             }}
                             className={`rounded-full px-2.5 py-1 text-[11px] font-medium cursor-pointer transition-colors ${
                               isPresetActive
-                                ? 'bg-[#10B981] font-semibold text-[#042F2E]'
+                                ? 'bg-[#38BFA0] font-semibold text-[#042F2E]'
                                 : 'bg-[#F0F1F4] text-[#3F3F46] hover:bg-[#E4E6EC] dark:bg-[#1E1E25] dark:text-[#D4D4D8] dark:hover:bg-[#27272F]'
                             }`}
                           >
@@ -871,7 +873,7 @@ export function MarketplaceView({
                 setMinPrice('');
                 setMaxPrice('');
               }}
-              className="text-xs font-medium text-[#059669] underline decoration-[#059669]/35 underline-offset-4 cursor-pointer hover:text-[#047857] dark:text-[#34D399] dark:decoration-[#34D399]/35 dark:hover:text-[#6EE7B7]"
+              className="text-xs font-medium text-[#167563] underline decoration-[#167563]/35 underline-offset-4 cursor-pointer hover:text-[#167563] dark:text-[#38BFA0] dark:decoration-[#38BFA0]/35 dark:hover:text-[#38BFA0]"
             >
               Reset
             </button>
@@ -904,13 +906,14 @@ export function MarketplaceView({
             )}
           </div>
         ) : (
-          <div className="grid grid-cols-2 gap-x-3 gap-y-5 sm:grid-cols-3 sm:gap-x-4 sm:gap-y-6 lg:grid-cols-4 xl:grid-cols-5">
+          <div className="vylo-product-grid">
             {displayedProducts.map((product) => (
               <ProductCard
                 key={product.id}
                 product={product}
                 seller={sellerMap.get(product.sellerId)}
                 isSaved={savedIds.includes(product.id)}
+                masonry
                 onToggleSave={onToggleSave}
                 onInspect={onInspectProduct}
                 onQuickAdd={onQuickAdd}
@@ -996,7 +999,7 @@ export function MarketplaceView({
           type="button"
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
           aria-label="Scroll back to top"
-          className="btn-tactile fixed right-4 bottom-24 z-30 flex h-10 w-10 items-center justify-center rounded-full bg-[#111115] text-white shadow-[0_10px_28px_rgba(17,17,21,0.22)] transition-all duration-200 hover:bg-[#10B981] hover:text-[#042F2E] focus-visible:outline-2 focus-visible:outline-[#10B981] cursor-pointer dark:bg-[#F4F4F5] dark:text-[#0B0B0D] dark:shadow-[0_10px_28px_rgba(0,0,0,0.55)] dark:hover:bg-[#10B981] dark:hover:text-[#042F2E] md:right-6 md:bottom-6"
+          className="btn-tactile fixed right-4 bottom-24 z-30 flex h-10 w-10 items-center justify-center rounded-full bg-[#111115] text-white shadow-[0_10px_28px_rgba(17,17,21,0.22)] transition-all duration-200 hover:bg-[#38BFA0] hover:text-[#042F2E] focus-visible:outline-2 focus-visible:outline-[#38BFA0] cursor-pointer dark:bg-[#F4F4F5] dark:text-[#0B0B0D] dark:shadow-[0_10px_28px_rgba(0,0,0,0.55)] dark:hover:bg-[#38BFA0] dark:hover:text-[#042F2E] md:right-6 md:bottom-6"
         >
           <ArrowUp className="h-4 w-4" aria-hidden="true" />
         </button>

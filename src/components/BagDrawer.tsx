@@ -86,7 +86,7 @@ export function BagDrawer({
       >
         <div className="flex items-center justify-between px-4 py-4 sm:px-6">
           <div className="flex items-center gap-2">
-            <ShoppingBag className="h-4 w-4 text-[#10B981]" aria-hidden="true" />
+            <ShoppingBag className="h-4 w-4 text-[#38BFA0]" aria-hidden="true" />
             <h2 className="font-display text-lg font-bold text-[#111115] dark:text-[#F4F4F5]">
               Shopping Bag
             </h2>
@@ -104,7 +104,7 @@ export function BagDrawer({
         <div className="flex-1 overflow-x-hidden overflow-y-auto px-4 py-5 sm:px-6">
           {recentOrder ? (
             <div className="rounded-2xl bg-[#F5F5F7] p-6 dark:bg-[#1B1B21]">
-              <div className="flex items-center gap-2 text-[#059669] dark:text-[#34D399]">
+              <div className="flex items-center gap-2 text-[#167563] dark:text-[#38BFA0]">
                 <CheckCircle2 className="h-5 w-5" aria-hidden="true" />
                 <span className="text-sm font-semibold text-[#111115] dark:text-[#F4F4F5]">
                   Reservation {recentOrder.id} Saved
@@ -163,13 +163,13 @@ export function BagDrawer({
                     away from complimentary insured dispatch.
                   </span>
                 ) : (
-                  <span className="font-medium text-[#059669] dark:text-[#34D399]">
+                  <span className="font-medium text-[#167563] dark:text-[#38BFA0]">
                     Complimentary insured dispatch unlocked.
                   </span>
                 )}
                 <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-black/[0.08] dark:bg-white/[0.08]">
                   <div
-                    className="h-full rounded-full bg-[#10B981] transition-[width] duration-300"
+                    className="h-full rounded-full bg-[#38BFA0] transition-[width] duration-300"
                     style={{ width: `${Math.min(100, (subtotal / FREE_SHIPPING_THRESHOLD) * 100)}%` }}
                   />
                 </div>
@@ -242,7 +242,7 @@ export function BagDrawer({
 
               <form onSubmit={handleReserve} className="space-y-3 pt-4">
                 <div className="flex items-start gap-2 rounded-xl bg-[#F5F5F7] px-3 py-2 text-[11px] leading-relaxed text-[#52525B] dark:bg-[#1B1B21] dark:text-[#A1A1AA]">
-                  <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#059669] dark:text-[#34D399]" aria-hidden="true" />
+                  <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#167563] dark:text-[#38BFA0]" aria-hidden="true" />
                   <span>
                     Preview reservation only: no card or live payment is processed in this demo. Select a supported dispatch market below.
                   </span>
@@ -306,7 +306,7 @@ export function BagDrawer({
 
                 <button
                   type="submit"
-                  className="btn-tactile w-full min-h-[48px] rounded-full bg-[#10B981] px-4 py-2.5 text-sm font-semibold text-[#042F2E] cursor-pointer hover:bg-[#34D399]"
+                  className="btn-tactile w-full min-h-[48px] rounded-full bg-[#38BFA0] px-4 py-2.5 text-sm font-semibold text-[#042F2E] cursor-pointer hover:bg-[#38BFA0]"
                 >
                   Submit Reservation Inquiry —{' '}
                   <span className="font-money tabular-nums">${total.toFixed(2)}</span>

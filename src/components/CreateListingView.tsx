@@ -559,7 +559,7 @@ export function CreateListingView({
             <button
               type="button"
               onClick={onOpenPlans}
-              className="btn-tactile shrink-0 rounded-full bg-[#10B981] px-4 py-2 text-xs font-semibold text-[#042F2E] cursor-pointer hover:bg-[#34D399]"
+              className="btn-tactile shrink-0 rounded-full bg-[#38BFA0] px-4 py-2 text-xs font-semibold text-[#042F2E] cursor-pointer hover:bg-[#38BFA0]"
             >
               View plans
             </button>
@@ -620,7 +620,7 @@ export function CreateListingView({
                       setIsFree(e.target.checked);
                       if (e.target.checked) setPrice('0');
                     }}
-                    className="h-3.5 w-3.5 accent-[#10B981]"
+                    className="h-3.5 w-3.5 accent-[#38BFA0]"
                   />
                   <span>Free</span>
                 </label>
@@ -765,7 +765,7 @@ export function CreateListingView({
                   setStock('1');
                 }
               }}
-              className="mt-0.5 h-4 w-4 shrink-0 accent-[#10B981]"
+              className="mt-0.5 h-4 w-4 shrink-0 accent-[#38BFA0]"
             />
             <span className="min-w-0">
               <span className="block text-sm font-medium text-[#111115] dark:text-[#F4F4F5]">
@@ -1165,7 +1165,7 @@ export function CreateListingView({
             <button
               type="submit"
               disabled={!categoryAllowed || Boolean(prohibitedMatch) || isUploading || blockedByLimit}
-              className="btn-tactile inline-flex flex-1 min-h-[46px] items-center justify-center gap-2 rounded-full bg-[#10B981] px-5 py-2.5 text-sm font-semibold text-[#042F2E] cursor-pointer hover:bg-[#34D399] disabled:cursor-not-allowed disabled:opacity-45"
+              className="btn-tactile inline-flex flex-1 min-h-[46px] items-center justify-center gap-2 rounded-full bg-[#38BFA0] px-5 py-2.5 text-sm font-semibold text-[#042F2E] cursor-pointer hover:bg-[#38BFA0] disabled:cursor-not-allowed disabled:opacity-45"
             >
               {isEditing ? (
                 <Save className="h-4 w-4" aria-hidden="true" />
@@ -1222,7 +1222,7 @@ export function CreateListingView({
                   <span
                     className={`font-money font-semibold tabular-nums ${
                       effectivePrice === 0
-                        ? 'text-[#059669] dark:text-[#34D399]'
+                        ? 'text-[#167563] dark:text-[#38BFA0]'
                         : 'text-[#111115] dark:text-[#F4F4F5]'
                     }`}
                   >

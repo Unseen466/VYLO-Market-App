@@ -55,7 +55,7 @@ export function CategoryMenu({
             : 'bg-white text-[#111115] shadow-[0_1px_2px_rgba(17,17,21,0.04)] hover:bg-[#ECEEF2] dark:bg-[#16161B] dark:text-[#F4F4F5] dark:shadow-none dark:hover:bg-[#1E1E24]'
         }`}
       >
-        <Layers className="h-3.5 w-3.5 text-[#059669] dark:text-[#34D399]" aria-hidden="true" />
+        <Layers className="h-3.5 w-3.5 text-[#167563] dark:text-[#38BFA0]" aria-hidden="true" />
         <span>{selectedCategory?.label ?? 'All Categories'}</span>
         <ChevronDown
           className={`h-3.5 w-3.5 text-[#52525B] dark:text-[#A1A1AA] transition-transform duration-150 ${
@@ -109,7 +109,7 @@ export function CategoryMenu({
                   setIsOpen(false);
                   onOpenAllCategories();
                 }}
-                className="ml-2 text-xs font-semibold text-[#059669] hover:underline dark:text-[#34D399] whitespace-nowrap cursor-pointer"
+                className="ml-2 text-xs font-semibold text-[#167563] hover:underline dark:text-[#38BFA0] whitespace-nowrap cursor-pointer"
               >
                 Full directory →
               </button>
@@ -152,7 +152,7 @@ export function CategoryMenu({
                     onClick={() => handlePick(null)}
                     className={`flex w-full items-center justify-between rounded-xl px-3 py-2 text-left text-xs font-medium cursor-pointer ${
                       !selectedCategoryId
-                        ? 'bg-[#10B981]/15 font-semibold text-[#059669] dark:text-[#34D399]'
+                        ? 'bg-[#38BFA0]/15 font-semibold text-[#167563] dark:text-[#38BFA0]'
                         : 'text-[#111115] hover:bg-black/[0.05] dark:text-[#F4F4F5] dark:hover:bg-white/[0.06]'
                     }`}
                   >
@@ -197,7 +197,7 @@ export function CategoryMenu({
                     <button
                       type="button"
                       onClick={() => handlePick(hoveredRootId)}
-                      className="text-[11px] font-medium text-[#059669] hover:underline dark:text-[#34D399] cursor-pointer"
+                      className="text-[11px] font-medium text-[#167563] hover:underline dark:text-[#38BFA0] cursor-pointer"
                     >
                       View all
                     </button>

@@ -109,6 +109,8 @@ export interface InboxThread {
   productId: string;
   participantId: string;
   participantName: string;
+  /** Participant's personal profile photo, never the listing cover image. */
+  participantAvatarUrl?: string;
   participantHandle?: string;
   participantCity: string;
   unread: boolean;

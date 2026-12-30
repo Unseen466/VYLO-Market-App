@@ -129,12 +129,12 @@ export function ProductImageUploader({
           onDrop={handleDropFiles}
           className={`group flex min-h-[168px] flex-col items-center justify-center rounded-2xl p-5 text-center transition-colors cursor-pointer ${
             isDraggingFiles
-              ? 'bg-[#10B981]/15'
+              ? 'bg-[#38BFA0]/15'
               : 'bg-[#F0F1F4] hover:bg-[#E4E6EC] dark:bg-[#1E1E25] dark:hover:bg-[#25252E]'
           }`}
         >
           <div className="flex h-11 w-11 items-center justify-center rounded-full bg-white text-[#111115] shadow-xs transition-transform duration-200 group-hover:scale-105 dark:bg-[#16161B] dark:text-[#F4F4F5] dark:shadow-none">
-            <ImagePlus className="h-5 w-5 text-[#059669] dark:text-[#34D399]" aria-hidden="true" />
+            <ImagePlus className="h-5 w-5 text-[#167563] dark:text-[#38BFA0]" aria-hidden="true" />
           </div>
 
           <p className="mt-2.5 text-sm font-semibold text-[#111115] dark:text-[#F4F4F5]">Add photos</p>
@@ -148,7 +148,7 @@ export function ProductImageUploader({
               onClick={() => cameraInputRef.current?.click()}
               className="btn-tactile inline-flex min-h-[40px] items-center gap-1.5 rounded-full bg-white px-3.5 py-1.5 text-xs font-medium text-[#111115] shadow-xs cursor-pointer hover:bg-[#ECEEF2] dark:bg-[#16161B] dark:text-[#F4F4F5] dark:shadow-none dark:hover:bg-[#272730]"
             >
-              <Camera className="h-3.5 w-3.5 text-[#059669] dark:text-[#34D399]" aria-hidden="true" />
+              <Camera className="h-3.5 w-3.5 text-[#167563] dark:text-[#38BFA0]" aria-hidden="true" />
               <span>Camera</span>
             </button>
           </div>
@@ -232,7 +232,7 @@ export function ProductImageUploader({
                 }}
                 className={`animate-vylo-tab group relative flex flex-col overflow-hidden rounded-2xl transition-all ${
                   isDropTarget
-                    ? 'bg-[#10B981]/20'
+                    ? 'bg-[#38BFA0]/20'
                     : isCover
                       ? 'bg-[#ECEEF2] dark:bg-[#22222A]'
                       : 'bg-[#F0F1F4] dark:bg-[#1D1D23]'
@@ -266,7 +266,7 @@ export function ProductImageUploader({
                   ) : null}
 
                   {isCover && (
-                    <span className="absolute top-2 left-2 inline-flex items-center gap-1 rounded-full bg-[#10B981] px-2 py-0.5 text-[10px] font-semibold text-[#042F2E] shadow-xs">
+                    <span className="absolute top-2 left-2 inline-flex items-center gap-1 rounded-full bg-[#38BFA0] px-2 py-0.5 text-[10px] font-semibold text-[#042F2E] shadow-xs">
                       <Check className="h-2.5 w-2.5" aria-hidden="true" />
                       <span>Cover</span>
                     </span>
@@ -277,7 +277,7 @@ export function ProductImageUploader({
                       <span className="text-[11px] font-medium">Uploading…</span>
                       <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-white/30">
                         <div
-                          className="h-full rounded-full bg-[#10B981] transition-[width] duration-200"
+                          className="h-full rounded-full bg-[#38BFA0] transition-[width] duration-200"
                           style={{ width: `${item.progress}%` }}
                         />
                       </div>
@@ -352,7 +352,7 @@ export function ProductImageUploader({
                         onClick={() => onSetCoverImage(item.id)}
                         aria-label={`Set ${item.fileName} as cover photo`}
                         title="Make cover"
-                        className="flex h-8 items-center gap-1 rounded-md px-1.5 text-[11px] font-medium text-[#059669] hover:bg-[#10B981]/15 dark:text-[#34D399] cursor-pointer"
+                        className="flex h-8 items-center gap-1 rounded-md px-1.5 text-[11px] font-medium text-[#167563] hover:bg-[#38BFA0]/15 dark:text-[#38BFA0] cursor-pointer"
                       >
                         <Star className="h-3 w-3" aria-hidden="true" />
                       </button>
@@ -370,11 +370,11 @@ export function ProductImageUploader({
               aria-label="Add more photos"
               className={`flex aspect-[3/4] flex-col items-center justify-center gap-2 rounded-2xl p-3 text-center transition-colors cursor-pointer ${
                 isDraggingFiles
-                  ? 'bg-[#10B981]/15'
+                  ? 'bg-[#38BFA0]/15'
                   : 'bg-[#F0F1F4] hover:bg-[#E4E6EC] dark:bg-[#1E1E25] dark:hover:bg-[#25252E]'
               }`}
             >
-              <ImagePlus className="h-5 w-5 text-[#059669] dark:text-[#34D399]" aria-hidden="true" />
+              <ImagePlus className="h-5 w-5 text-[#167563] dark:text-[#38BFA0]" aria-hidden="true" />
               <span className="text-xs font-medium text-[#111115] dark:text-[#F4F4F5]">Add photo</span>
             </button>
           )}

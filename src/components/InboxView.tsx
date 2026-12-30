@@ -138,6 +138,11 @@ export function InboxView({
 
   const activeProduct = activeThread ? productsMap.get(activeThread.productId) : undefined;
   const activeSeller = activeProduct ? sellersMap.get(activeProduct.sellerId) : undefined;
+  const activeParticipantAvatar =
+    activeThread?.participantAvatarUrl ||
+    (activeThread?.role === 'buying'
+      ? sellersMap.get(activeThread.participantId)?.logoUrl
+      : undefined);
 
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' });
@@ -216,12 +221,12 @@ export function InboxView({
 
   return (
     <section className="min-w-0 pt-1 sm:pt-3">
-      <div className="grid grid-cols-1 gap-4 md:h-[calc(100dvh-132px)] md:min-h-[440px] md:max-h-[860px] md:grid-cols-12">
+      <div className="grid grid-cols-1 gap-4 md:sticky md:top-24 md:h-[calc(100dvh-7rem)] md:min-h-[440px] md:max-h-none md:grid-cols-12">
         {/* Left Pane: Facebook Marketplace Messenger-style Thread List & Filters */}
         <aside
           className={`${
             mobileShowChat ? 'hidden md:flex' : 'flex max-h-[calc(100dvh-144px)] md:max-h-none'
-          } min-w-0 flex-col overflow-hidden rounded-3xl bg-white shadow-[0_1px_2px_rgba(17,17,21,0.04)] dark:bg-[#16161B] dark:shadow-none md:col-span-5 lg:col-span-4`}
+          } min-h-0 min-w-0 flex-col overflow-hidden rounded-3xl bg-white shadow-[0_1px_2px_rgba(17,17,21,0.04)] dark:bg-[#16161B] dark:shadow-none md:col-span-5 lg:col-span-4`}
         >
           <div className="min-w-0 space-y-3.5 p-3.5 pb-3 sm:p-5 sm:pb-3.5">
             <div className="flex items-center justify-between gap-3">
@@ -229,7 +234,7 @@ export function InboxView({
                 Inbox
               </h1>
               {counts.totalUnread > 0 && (
-                <span className="inline-flex shrink-0 items-center rounded-full bg-[#10B981]/15 px-2.5 py-1 font-money text-xs font-semibold tabular-nums text-[#059669] dark:text-[#34D399]">
+                <span className="inline-flex shrink-0 items-center rounded-full bg-[#38BFA0]/15 px-2.5 py-1 font-money text-xs font-semibold tabular-nums text-[#167563] dark:text-[#38BFA0]">
                   {counts.totalUnread} unread
                 </span>
               )}
@@ -306,7 +311,7 @@ export function InboxView({
                     onClick={() => setStatusFilter(chip.id)}
                     className={`btn-tactile inline-flex min-h-[32px] shrink-0 items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium whitespace-nowrap cursor-pointer ${
                       active
-                        ? 'bg-[#10B981] font-semibold text-[#042F2E]'
+                        ? 'bg-[#38BFA0] font-semibold text-[#042F2E]'
                         : 'bg-[#F0F1F4] text-[#3F3F46] hover:bg-[#E4E6EC] dark:bg-[#1E1E25] dark:text-[#D4D4D8] dark:hover:bg-[#27272F]'
                     }`}
                   >
@@ -327,7 +332,7 @@ export function InboxView({
           </div>
 
           {/* Thread Rows */}
-          <div className="flex-1 space-y-1 overflow-y-auto px-2.5 pb-3">
+          <div className="min-h-0 flex-1 space-y-1 overflow-y-auto overscroll-contain px-2.5 pb-3">
             {filteredThreads.length === 0 ? (
               <div className="flex flex-col items-center justify-center rounded-2xl bg-[#F5F5F7] px-5 py-12 text-center dark:bg-[#1C1C23]">
                 <MessageSquare className="h-7 w-7 text-[#71717A]" aria-hidden="true" />
@@ -354,11 +359,11 @@ export function InboxView({
             ) : (
               filteredThreads.map((thread) => {
                 const product = productsMap.get(thread.productId);
-                const thumb =
-                  product?.images?.[0]?.thumbnailUrl ||
-                  product?.images?.[0]?.url ||
-                  product?.image ||
-                  '';
+                const participantAvatar =
+                  thread.participantAvatarUrl ||
+                  (thread.role === 'buying'
+                    ? sellersMap.get(thread.participantId)?.logoUrl
+                    : undefined);
                 const lastMessage = thread.messages[thread.messages.length - 1];
                 const isSelected = activeThread?.id === thread.id;
                 const hasPending = threadHasPendingOffer(thread);
@@ -368,31 +373,31 @@ export function InboxView({
                     key={thread.id}
                     type="button"
                     onClick={() => handleOpenThread(thread)}
-                    className={`group flex w-full items-center gap-3 rounded-2xl p-2.5 text-left transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-[#10B981] ${
+                    className={`group flex w-full items-center gap-3 rounded-2xl p-2.5 text-left transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-[#38BFA0] ${
                       isSelected
                         ? 'bg-[#ECEEF2] dark:bg-[#22222B]'
                         : 'bg-transparent hover:bg-[#F5F5F7] dark:hover:bg-[#1C1C23]'
                     }`}
                   >
-                    {/* 3:4 Listing Thumbnail */}
-                    <div className="relative w-12 shrink-0 aspect-[3/4] overflow-hidden rounded-xl bg-[#ECEEF2] dark:bg-[#25252E]">
-                      {thumb ? (
+                    {/* Participant profile avatar */}
+                    <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-full bg-[#ECEEF2] dark:bg-[#25252E]">
+                      {participantAvatar ? (
                         <img
-                          src={thumb}
-                          alt={product?.title ?? 'Listing thumbnail'}
+                          src={participantAvatar}
+                          alt={`${thread.participantName} profile`}
                           loading="lazy"
                           referrerPolicy="no-referrer"
                           className="h-full w-full object-cover"
                         />
                       ) : (
-                        <div className="flex h-full w-full items-center justify-center text-[10px] font-medium text-[#52525B] dark:text-[#A1A1AA]">
+                        <div className="flex h-full w-full items-center justify-center text-xs font-semibold text-[#52525B] dark:text-[#A1A1AA]">
                           {getInitials(thread.participantName)}
                         </div>
                       )}
                       {thread.unread && (
                         <span
                           aria-label="Unread conversation"
-                          className="absolute top-1 right-1 h-2.5 w-2.5 rounded-full bg-[#10B981] shadow-[0_0_0_2px_#FFFFFF] dark:shadow-[0_0_0_2px_#16161B]"
+                          className="absolute top-0.5 right-0.5 h-2.5 w-2.5 rounded-full bg-[#38BFA0] shadow-[0_0_0_2px_#FFFFFF] dark:shadow-[0_0_0_2px_#16161B]"
                         />
                       )}
                     </div>
@@ -418,7 +423,7 @@ export function InboxView({
                           {product?.title ?? 'Marketplace Listing'}
                         </span>
                         {product && (
-                          <span className="shrink-0 font-money text-[11px] font-semibold tabular-nums text-[#059669] dark:text-[#34D399]">
+                          <span className="shrink-0 font-money text-[11px] font-semibold tabular-nums text-[#167563] dark:text-[#38BFA0]">
                             {formatListingPrice(
                               product.price,
                               product.currency,
@@ -442,7 +447,7 @@ export function InboxView({
 
                         <div className="flex shrink-0 items-center gap-1">
                           {hasPending && (
-                            <span className="rounded-full bg-[#10B981]/15 px-2 py-0.5 text-[10px] font-semibold text-[#059669] dark:text-[#34D399]">
+                            <span className="rounded-full bg-[#38BFA0]/15 px-2 py-0.5 text-[10px] font-semibold text-[#167563] dark:text-[#38BFA0]">
                               Offer
                             </span>
                           )}
@@ -465,11 +470,11 @@ export function InboxView({
         <div
           className={`${
             mobileShowChat ? 'flex h-[calc(100dvh-144px)] min-h-[420px] md:h-auto' : 'hidden md:flex'
-          } min-w-0 flex-col overflow-hidden rounded-3xl bg-white shadow-[0_1px_2px_rgba(17,17,21,0.04)] dark:bg-[#16161B] dark:shadow-none md:col-span-7 lg:col-span-8`}
+          } min-h-0 min-w-0 flex-col overflow-hidden rounded-3xl bg-white shadow-[0_1px_2px_rgba(17,17,21,0.04)] dark:bg-[#16161B] dark:shadow-none md:col-span-7 lg:col-span-8`}
         >
           {!activeThread ? (
             <div className="flex flex-1 flex-col items-center justify-center p-8 text-center">
-              <div className="flex h-14 w-14 items-center justify-center rounded-full bg-[#F0F1F4] text-[#059669] dark:bg-[#1E1E25] dark:text-[#34D399]">
+              <div className="flex h-14 w-14 items-center justify-center rounded-full bg-[#F0F1F4] text-[#167563] dark:bg-[#1E1E25] dark:text-[#38BFA0]">
                 <MessageSquare className="h-6 w-6" aria-hidden="true" />
               </div>
               <h2 className="mt-4 font-display text-lg font-semibold text-[#111115] dark:text-[#F4F4F5]">
@@ -493,11 +498,17 @@ export function InboxView({
                     <ArrowLeft className="h-4 w-4" aria-hidden="true" />
                   </button>
 
-                  <div
-                    aria-hidden="true"
-                    className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#ECEEF2] font-display text-xs font-bold text-[#111115] dark:bg-[#25252E] dark:text-[#F4F4F5]"
-                  >
-                    {getInitials(activeThread.participantName)}
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#ECEEF2] font-display text-xs font-bold text-[#111115] dark:bg-[#25252E] dark:text-[#F4F4F5]">
+                    {activeParticipantAvatar ? (
+                      <img
+                        src={activeParticipantAvatar}
+                        alt={`${activeThread.participantName} profile`}
+                        referrerPolicy="no-referrer"
+                        className="h-full w-full object-cover"
+                      />
+                    ) : (
+                      getInitials(activeThread.participantName)
+                    )}
                   </div>
 
                   <div className="min-w-0">
@@ -508,7 +519,7 @@ export function InboxView({
                       <span
                         className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-semibold ${
                           activeThread.role === 'selling'
-                            ? 'bg-[#10B981]/15 text-[#059669] dark:text-[#34D399]'
+                            ? 'bg-[#38BFA0]/15 text-[#167563] dark:text-[#38BFA0]'
                             : 'bg-[#ECEEF2] text-[#3F3F46] dark:bg-[#25252E] dark:text-[#D4D4D8]'
                         }`}
                       >
@@ -548,7 +559,7 @@ export function InboxView({
                     aria-label={activeThread.hasMeetup ? 'Clear meetup tag' : 'Plan meetup'}
                     className={`btn-tactile flex h-8 w-8 items-center justify-center gap-1.5 rounded-full text-xs font-medium cursor-pointer sm:h-9 sm:w-auto sm:px-3 ${
                       activeThread.hasMeetup
-                        ? 'bg-[#10B981]/20 text-[#059669] dark:text-[#34D399]'
+                        ? 'bg-[#38BFA0]/20 text-[#167563] dark:text-[#38BFA0]'
                         : 'bg-[#ECEEF2] text-[#27272A] hover:bg-[#DFE2E8] dark:bg-[#22222A] dark:text-[#E4E4E7] dark:hover:bg-[#2C2C36]'
                     }`}
                   >
@@ -594,7 +605,7 @@ export function InboxView({
                         {activeProduct.title}
                       </p>
                       <div className="mt-0.5 flex items-center gap-2 text-xs text-[#52525B] dark:text-[#A1A1AA]">
-                        <span className="shrink-0 font-money font-semibold tabular-nums text-[#059669] dark:text-[#34D399]">
+                        <span className="shrink-0 font-money font-semibold tabular-nums text-[#167563] dark:text-[#38BFA0]">
                           {formatListingPrice(
                             activeProduct.price,
                             activeProduct.currency,
@@ -624,7 +635,7 @@ export function InboxView({
                       <button
                         type="button"
                         onClick={() => onQuickAdd(activeProduct)}
-                        className="btn-tactile inline-flex min-h-[34px] items-center gap-1.5 rounded-full bg-[#10B981] px-3.5 py-1.5 text-xs font-semibold text-[#042F2E] cursor-pointer hover:bg-[#34D399]"
+                        className="btn-tactile inline-flex min-h-[34px] items-center gap-1.5 rounded-full bg-[#38BFA0] px-3.5 py-1.5 text-xs font-semibold text-[#042F2E] cursor-pointer hover:bg-[#38BFA0]"
                       >
                         <ShoppingBag className="h-3.5 w-3.5" aria-hidden="true" />
                         <span>Add to Bag</span>
@@ -636,14 +647,14 @@ export function InboxView({
 
               {/* Meetup Plan Banner */}
               {activeThread.hasMeetup && (
-                <div className="flex items-center gap-2 bg-[#10B981]/12 px-4 py-2 text-xs font-medium text-[#059669] dark:text-[#34D399] sm:px-6">
+                <div className="flex items-center gap-2 bg-[#38BFA0]/12 px-4 py-2 text-xs font-medium text-[#167563] dark:text-[#38BFA0] sm:px-6">
                   <CalendarCheck className="h-4 w-4 shrink-0" aria-hidden="true" />
                   <span>{activeThread.meetupNote || 'Local pickup / meetup marked on this thread'}</span>
                 </div>
               )}
 
               {/* Messages Stream */}
-              <div className="flex-1 space-y-3 overflow-y-auto px-4 py-5 sm:px-6">
+              <div className="min-h-0 flex-1 space-y-3 overflow-y-auto overscroll-contain px-4 py-5 sm:px-6">
                 {activeThread.messages.map((msg) => {
                   const isMe = msg.sender === 'me';
                   const offer = msg.offer;
@@ -658,7 +669,7 @@ export function InboxView({
                       <div
                         className={`max-w-[85%] rounded-2xl px-4 py-2.5 text-sm leading-relaxed sm:max-w-[75%] ${
                           isMe
-                            ? 'rounded-br-md bg-[#10B981] font-medium text-[#042F2E]'
+                            ? 'rounded-br-md bg-[#38BFA0] font-medium text-[#042F2E]'
                             : 'rounded-bl-md bg-[#F0F1F4] text-[#111115] dark:bg-[#22222A] dark:text-[#F4F4F5]'
                         }`}
                       >
@@ -681,7 +692,7 @@ export function InboxView({
                               <span
                                 className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-semibold ${
                                   offer.status === 'accepted'
-                                    ? 'bg-[#10B981]/20 text-[#059669] dark:text-[#34D399]'
+                                    ? 'bg-[#38BFA0]/20 text-[#167563] dark:text-[#38BFA0]'
                                     : offer.status === 'declined'
                                       ? 'bg-[#FEE2E2] text-[#991B1B] dark:bg-[#F87171]/20 dark:text-[#FCA5A5]'
                                       : isMe
@@ -717,7 +728,7 @@ export function InboxView({
                                   onClick={() =>
                                     onRespondToOffer(activeThread.id, msg.id, 'accepted')
                                   }
-                                  className="btn-tactile inline-flex min-h-[32px] flex-1 items-center justify-center gap-1 rounded-full bg-[#10B981] px-3 py-1 text-xs font-semibold text-[#042F2E] cursor-pointer hover:bg-[#34D399]"
+                                  className="btn-tactile inline-flex min-h-[32px] flex-1 items-center justify-center gap-1 rounded-full bg-[#38BFA0] px-3 py-1 text-xs font-semibold text-[#042F2E] cursor-pointer hover:bg-[#38BFA0]"
                                 >
                                   <Check className="h-3.5 w-3.5" aria-hidden="true" />
                                   <span>Accept</span>
@@ -766,7 +777,7 @@ export function InboxView({
 
                 {showOfferInput && (
                   <div className="mb-2.5 flex min-w-0 items-center gap-2 rounded-2xl bg-[#ECEEF2] p-2 dark:bg-[#121216]">
-                    <Tag className="ml-1.5 h-4 w-4 shrink-0 text-[#059669] dark:text-[#34D399]" aria-hidden="true" />
+                    <Tag className="ml-1.5 h-4 w-4 shrink-0 text-[#167563] dark:text-[#38BFA0]" aria-hidden="true" />
                     <span className="shrink-0 font-money text-xs font-medium text-[#52525B] dark:text-[#A1A1AA]">
                       {activeProduct?.currency ?? 'USD'}
                     </span>
@@ -805,7 +816,7 @@ export function InboxView({
                     aria-label="Attach price offer"
                     className={`btn-tactile inline-flex h-[42px] shrink-0 items-center gap-1.5 rounded-full px-3 text-xs font-medium cursor-pointer sm:px-3.5 ${
                       showOfferInput
-                        ? 'bg-[#10B981]/20 text-[#059669] dark:text-[#34D399]'
+                        ? 'bg-[#38BFA0]/20 text-[#167563] dark:text-[#38BFA0]'
                         : 'bg-[#ECEEF2] text-[#27272A] hover:bg-[#DFE2E8] dark:bg-[#22222A] dark:text-[#E4E4E7] dark:hover:bg-[#2C2C36]'
                     }`}
                   >
@@ -825,7 +836,7 @@ export function InboxView({
                   <button
                     type="submit"
                     aria-label="Send message"
-                    className="btn-tactile flex h-[42px] w-[42px] shrink-0 items-center justify-center rounded-full bg-[#10B981] text-[#042F2E] cursor-pointer hover:bg-[#34D399]"
+                    className="btn-tactile flex h-[42px] w-[42px] shrink-0 items-center justify-center rounded-full bg-[#38BFA0] text-[#042F2E] cursor-pointer hover:bg-[#38BFA0]"
                   >
                     <Send className="h-4 w-4" aria-hidden="true" />
                   </button>
